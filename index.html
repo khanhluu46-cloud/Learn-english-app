@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học tiếng Anh</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317568c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='white'%3EEn%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f5f7;--panel:#fff;--ink:#17222d;--mut:#5b6875;--line:#d6dde3;--acc:#17568c;--accink:#fff;--soft:#e3edf5;--ok:#1d6b45;--okbg:#e0f1e8;--bad:#a5342a;--badbg:#f9e5e2;--warn:#7a5200;--warnbg:#fbefd3}
+@media(prefers-color-scheme:dark){:root{--bg:#12181e;--panel:#1b232b;--ink:#e6ebf0;--mut:#9aa8b5;--line:#323e49;--acc:#7db7e6;--accink:#0e1a24;--soft:#22384a;--ok:#7fd0a5;--okbg:#1a3529;--bad:#f0988e;--badbg:#40231f;--warn:#e9c274;--warnbg:#3a2f18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+nav{border-right:1px solid var(--line);padding:24px 12px;background:var(--panel)}
+nav b{display:block;padding:0 12px 18px;font-size:18px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;margin-bottom:2px}
+nav button.on{background:var(--soft);color:var(--acc);font-weight:600}
+main{padding:32px;max-width:880px;width:100%}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}h2{font-size:18px;margin:28px 0 10px}
+p{margin:0 0 12px}.mut{color:var(--mut)}.small{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:9px 15px;min-height:42px}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:9px 11px;min-height:42px;max-width:100%}
+input[type=text],input[type=search]{width:100%}input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:-3px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.steps>div{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.steps>div:last-child{border:0}
+.steps .t{flex:1}.done{color:var(--ok);font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0}.stats div{display:flex;flex-direction:column-reverse}
+.stats dd{margin:0;font-size:28px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}.stats dt{color:var(--mut);font-size:14px}
+.card{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px;margin:16px 0}
+.word{font-size:36px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.ipa{color:var(--mut);font-size:18px}
+.ans{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.mean{font-size:21px;font-weight:600}
+.opts{display:grid;gap:10px;margin:16px 0}.opts button{text-align:left}
+.opts .r{background:var(--okbg);border-color:var(--ok);opacity:1}.opts .w{background:var(--badbg);border-color:var(--bad);opacity:1}
+.fb{padding:14px 16px;border-radius:6px;margin:14px 0}.fb.r{background:var(--okbg);color:var(--ok)}.fb.w{background:var(--badbg);color:var(--ink)}
+.miss{color:var(--bad);font-weight:700;text-decoration:underline}
+.warn{background:var(--warnbg);color:var(--warn);padding:12px 16px;border-radius:6px;margin-bottom:18px}
+table{border-collapse:collapse;width:100%}td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{white-space:nowrap;text-align:right}td button{padding:5px 11px;min-height:36px}
+.line{padding:12px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);margin:8px 0;max-width:82%}
+.line.me{margin-left:auto;background:var(--soft)}.line.cur{border-color:var(--acc);border-width:2px}.who{font-size:13px;color:var(--mut);font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--acc)}
+.form{display:grid;gap:12px;grid-template-columns:1fr 1fr}.form label,.fld{display:block;font-size:14px;color:var(--mut)}.form input{margin-top:4px;color:var(--ink);font-size:16px}
+main.wide{max-width:1180px}.sh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:12px}
+.yt{aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}.yt iframe{display:block;width:100%;height:100%;border:0}
+.segs{position:relative;max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.sg{display:flex;align-items:center;border-bottom:1px solid var(--line)}.sg.on{background:var(--soft)}.sg.on>button:first-child{font-weight:600}
+.sg>button:first-child{display:flex;gap:14px;flex:1;min-width:0;text-align:left;border:0;background:none;border-radius:0;align-items:baseline}.sg .sgx{margin-right:8px;min-height:34px;padding:4px 14px}
+.sg .vi{display:block;font-weight:400;margin-top:2px}
+.ed{flex:1;padding:12px 14px}.ed textarea{width:100%;font-size:17px;background:var(--panel);resize:vertical}.ed p{margin:4px 0 10px}
+@media(max-width:1000px){.sh{grid-template-columns:minmax(0,1fr)}}@media(hover:none){.keys{display:none}}
+textarea{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:10px}
+.rec{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+@media(max-width:720px){.app{display:block}nav{display:flex;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line)}nav b{display:none}nav button{width:auto;white-space:nowrap}main{padding:20px 16px}.form{grid-template-columns:1fr}.word{font-size:29px}.line{max-width:94%}td{overflow-wrap:anywhere}td:last-child{white-space:normal;width:120px}td:last-child button{margin-top:4px}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav" aria-label="Menu"></nav>
+<main id="main"></main>
+</div>
+
+<!-- NOI DUNG HOC. # ma|nhom|ten chu de ; tu|phien am|nghia|cau vi du|nghia cau ; @ ten hoi thoai|vai A|vai B ; A> / B> cau|nghia -->
+<script type="text/plain" id="data">
+# greet|d|Chào hỏi, làm quen
+How's it going?|/haʊz ɪt ˈɡoʊɪŋ/|Dạo này thế nào?|Hey Tom, how's it going?|Chào Tom, dạo này thế nào?
+Nice to meet you|/naɪs tə ˈmit ju/|Rất vui được gặp bạn|Nice to meet you. I'm the design engineer.|Rất vui được gặp bạn. Tôi là kỹ sư thiết kế.
+introduce|/ˌɪntrəˈdus/|giới thiệu|Let me introduce my team.|Để tôi giới thiệu nhóm của mình.
+What do you do?|/wʌt də ju ˈdu/|Bạn làm nghề gì?|So, what do you do?|Vậy bạn làm nghề gì?
+I work for|/aɪ ˈwɝk fɔr/|Tôi làm việc cho|I work for a furniture company.|Tôi làm việc cho một công ty nội thất.
+originally from|/əˈrɪdʒənəli frʌm/|quê gốc ở|I'm originally from Hue.|Quê gốc của tôi ở Huế.
+catch up|/ˌkætʃ ˈʌp/|trò chuyện sau thời gian không gặp|Let's catch up over coffee.|Mình đi cà phê trò chuyện nhé.
+It's been a while|/ɪts bɪn ə ˈwaɪl/|Lâu rồi không gặp|It's been a while. How are you?|Lâu rồi không gặp. Bạn khỏe không?
+hobby|/ˈhɑbi/|sở thích|Fishing is my favorite hobby.|Câu cá là sở thích yêu thích của tôi.
+weekend|/ˈwikˌɛnd/|cuối tuần|How was your weekend?|Cuối tuần của bạn thế nào?
+Not much|/nɑt ˈmʌtʃ/|Không có gì nhiều|Not much. I just stayed home.|Không có gì nhiều. Tôi chỉ ở nhà.
+sounds good|/saʊndz ˈɡʊd/|nghe hay đấy, được đấy|That sounds good to me.|Tôi thấy được đấy.
+Could you repeat that?|/kʊd ju rɪˈpit ðæt/|Bạn nhắc lại được không?|Sorry, could you repeat that?|Xin lỗi, bạn nhắc lại được không?
+speak slowly|/spik ˈsloʊli/|nói chậm|Could you speak more slowly, please?|Bạn nói chậm hơn được không?
+What does it mean?|/wʌt dəz ɪt ˈmin/|Nó nghĩa là gì?|I don't know this word. What does it mean?|Tôi không biết từ này. Nó nghĩa là gì?
+keep in touch|/ˌkip ɪn ˈtʌtʃ/|giữ liên lạc|Let's keep in touch.|Hãy giữ liên lạc nhé.
+take care|/ˌteɪk ˈkɛr/|bảo trọng (khi chào tạm biệt)|It's late. Take care!|Muộn rồi. Bảo trọng nhé!
+@ Gặp một đồng nghiệp mới|Anna|Minh
+A> Hi, I don't think we've met. I'm Anna.|Chào bạn, hình như mình chưa gặp nhau. Tôi là Anna.
+B> Hi Anna, nice to meet you. I'm Minh.|Chào Anna, rất vui được gặp bạn. Tôi là Minh.
+A> Nice to meet you too. What do you do here?|Tôi cũng vậy. Bạn làm gì ở đây?
+B> I'm a mechanical engineer. I design sofa frames.|Tôi là kỹ sư cơ khí. Tôi thiết kế khung sofa.
+A> That's interesting. How long have you worked here?|Thú vị quá. Bạn làm ở đây bao lâu rồi?
+B> For about three years. How about you?|Khoảng ba năm rồi. Còn bạn?
+A> This is my first week, so I'm still learning.|Đây là tuần đầu của tôi, nên tôi vẫn đang học việc.
+B> Welcome! Let me know if you need any help.|Chào mừng bạn! Cần giúp gì cứ nói tôi nhé.
+
+# phone|d|Gọi điện, họp online
+May I speak to|/meɪ aɪ ˈspik tu/|Cho tôi nói chuyện với|May I speak to Mr. Brown, please?|Làm ơn cho tôi nói chuyện với ông Brown.
+Who's calling?|/huz ˈkɔlɪŋ/|Ai đang gọi vậy ạ?|May I ask who's calling?|Cho tôi hỏi ai đang gọi vậy ạ?
+hold on|/ˌhoʊld ˈɑn/|chờ máy một chút|Hold on a second, please.|Vui lòng chờ một chút.
+leave a message|/ˌliv ə ˈmɛsɪdʒ/|để lại lời nhắn|Would you like to leave a message?|Bạn có muốn để lại lời nhắn không?
+call back|/ˌkɔl ˈbæk/|gọi lại|I'll call you back in ten minutes.|Tôi sẽ gọi lại cho bạn sau mười phút.
+hang up|/ˌhæŋ ˈʌp/|cúp máy|Please don't hang up.|Xin đừng cúp máy.
+You're breaking up|/jʊr ˌbreɪkɪŋ ˈʌp/|Tiếng của bạn bị ngắt quãng|Sorry, you're breaking up.|Xin lỗi, tiếng của bạn bị ngắt quãng.
+Can you hear me?|/kæn ju ˈhɪr mi/|Bạn nghe tôi nói không?|Hello, can you hear me now?|Alo, giờ bạn nghe tôi nói không?
+on mute|/ɑn ˈmjut/|đang tắt mic|I think you're on mute.|Hình như bạn đang tắt mic.
+share my screen|/ˌʃɛr maɪ ˈskrin/|chia sẻ màn hình của tôi|Let me share my screen.|Để tôi chia sẻ màn hình.
+connection|/kəˈnɛkʃən/|kết nối, đường truyền|My connection is slow today.|Hôm nay đường truyền của tôi chậm.
+wrong number|/ˌrɔŋ ˈnʌmbɚ/|nhầm số|I'm sorry, you have the wrong number.|Xin lỗi, bạn gọi nhầm số rồi.
+extension|/ɪkˈstɛnʃən/|số máy lẻ|What is your extension number?|Số máy lẻ của bạn là bao nhiêu?
+speak up|/ˌspik ˈʌp/|nói to lên|Could you speak up a little?|Bạn nói to lên một chút được không?
+get back to you|/ɡɛt ˈbæk tə ju/|phản hồi lại bạn|I'll check and get back to you.|Tôi sẽ kiểm tra và phản hồi lại bạn.
+Let me check|/ˌlɛt mi ˈtʃɛk/|Để tôi kiểm tra|Let me check the drawing first.|Để tôi kiểm tra bản vẽ trước đã.
+send me an email|/ˌsɛnd mi ən ˈimeɪl/|gửi email cho tôi|Please send me an email with the details.|Vui lòng gửi email chi tiết cho tôi.
+@ Gọi điện cho khách hàng|Lễ tân|Minh
+A> Good morning, Green Home. How can I help you?|Chào buổi sáng, Green Home xin nghe. Tôi giúp gì được ạ?
+B> Hello, this is Minh. May I speak to Mr. Brown, please?|Xin chào, tôi là Minh. Cho tôi nói chuyện với ông Brown ạ.
+A> I'm sorry, he's in a meeting right now.|Xin lỗi, hiện ông ấy đang họp.
+B> I see. When will he be free?|Tôi hiểu. Khi nào ông ấy rảnh ạ?
+A> Probably after two. Would you like to leave a message?|Có lẽ sau hai giờ. Bạn có muốn để lại lời nhắn không?
+B> Yes, please. Could you ask him to call me back?|Vâng. Nhờ bạn nhắn ông ấy gọi lại cho tôi được không?
+A> Of course. What is it about?|Tất nhiên. Về việc gì ạ?
+B> It's about the new chair drawings. Thank you.|Về bản vẽ ghế mới. Cảm ơn bạn.
+
+# food|d|Đi ăn, gọi món
+menu|/ˈmɛnju/|thực đơn|Could I see the menu, please?|Cho tôi xem thực đơn được không?
+I'd like|/aɪd ˈlaɪk/|Tôi muốn (lịch sự)|I'd like a coffee, please.|Cho tôi một ly cà phê.
+order|/ˈɔrdɚ/|gọi món|Are you ready to order?|Quý khách đã sẵn sàng gọi món chưa?
+recommend|/ˌrɛkəˈmɛnd/|gợi ý, giới thiệu|What do you recommend?|Bạn gợi ý món nào?
+bill|/bɪl/|hóa đơn (Mỹ hay dùng "check")|Can we have the bill, please?|Cho chúng tôi xin hóa đơn.
+spicy|/ˈspaɪsi/|cay|Is this dish very spicy?|Món này có cay lắm không?
+allergic to|/əˈlɝdʒɪk tu/|dị ứng với|I'm allergic to shrimp.|Tôi bị dị ứng tôm.
+table for two|/ˌteɪbəl fɚ ˈtu/|bàn cho hai người|A table for two, please.|Cho tôi một bàn hai người.
+book a table|/ˌbʊk ə ˈteɪbəl/|đặt bàn|I'd like to book a table for tonight.|Tôi muốn đặt bàn cho tối nay.
+takeaway|/ˈteɪkəˌweɪ/|đồ mang về (Mỹ: takeout)|Let's get a takeaway tonight.|Tối nay mua đồ mang về nhé.
+delicious|/dɪˈlɪʃəs/|ngon|The soup was delicious.|Món súp rất ngon.
+I'm full|/aɪm ˈfʊl/|Tôi no rồi|No, thank you. I'm full.|Không, cảm ơn. Tôi no rồi.
+It's on me|/ɪts ɑn ˈmi/|Để tôi mời|Put your wallet away. It's on me.|Cất ví đi. Để tôi mời.
+split the bill|/ˌsplɪt ðə ˈbɪl/|chia tiền|Shall we split the bill?|Mình chia tiền nhé?
+without ice|/wɪˌðaʊt ˈaɪs/|không đá|Orange juice without ice, please.|Cho tôi nước cam không đá.
+pay by card|/ˌpeɪ baɪ ˈkɑrd/|trả bằng thẻ|Can I pay by card?|Tôi trả bằng thẻ được không?
+Anything else?|/ˈɛniˌθɪŋ ˈɛls/|Còn gì nữa không?|Would you like anything else?|Quý khách dùng thêm gì không?
+@ Gọi món ở nhà hàng|Phục vụ|Khách
+A> Good evening. Are you ready to order?|Chào buổi tối. Quý khách gọi món chưa ạ?
+B> Not yet. What do you recommend?|Chưa. Bạn gợi ý món nào?
+A> The grilled fish is very popular.|Món cá nướng rất được ưa chuộng.
+B> Is it spicy? I can't eat spicy food.|Có cay không? Tôi không ăn cay được.
+A> No, not at all. Anything to drink?|Không cay chút nào. Quý khách uống gì ạ?
+B> I'd like an iced tea, please.|Cho tôi một ly trà đá.
+A> Sure. Anything else?|Vâng. Còn gì nữa không ạ?
+B> No, that's all. Can I pay by card?|Không, vậy thôi. Tôi trả bằng thẻ được không?
+
+# travel|d|Đi lại, hỏi đường
+How do I get to|/haʊ də aɪ ˈɡɛt tu/|Làm sao để đi đến|How do I get to the airport?|Làm sao để đi đến sân bay?
+turn left|/ˌtɝn ˈlɛft/|rẽ trái|Turn left at the traffic light.|Rẽ trái ở đèn giao thông.
+go straight|/ˌɡoʊ ˈstreɪt/|đi thẳng|Go straight for two blocks.|Đi thẳng qua hai dãy nhà.
+across from|/əˈkrɔs frʌm/|đối diện|The bank is across from the hotel.|Ngân hàng đối diện khách sạn.
+traffic jam|/ˈtræfɪk ˌdʒæm/|kẹt xe|I was stuck in a traffic jam.|Tôi bị kẹt xe.
+flight|/flaɪt/|chuyến bay|My flight leaves at noon.|Chuyến bay của tôi khởi hành lúc trưa.
+delayed|/dɪˈleɪd/|bị hoãn, bị trễ|The train is delayed.|Tàu bị trễ.
+check in|/ˌtʃɛk ˈɪn/|làm thủ tục nhận phòng / lên máy bay|I'd like to check in, please.|Tôi muốn làm thủ tục nhận phòng.
+reservation|/ˌrɛzɚˈveɪʃən/|đặt chỗ|I have a reservation under Minh.|Tôi có đặt chỗ tên Minh.
+luggage|/ˈlʌɡɪdʒ/|hành lý|Where can I leave my luggage?|Tôi để hành lý ở đâu được?
+How long does it take?|/haʊ ˈlɔŋ dəz ɪt ˈteɪk/|Mất bao lâu?|How long does it take by car?|Đi ô tô mất bao lâu?
+How far|/haʊ ˈfɑr/|bao xa|How far is the factory from here?|Nhà máy cách đây bao xa?
+pick up|/ˌpɪk ˈʌp/|đón|I'll pick you up at the hotel.|Tôi sẽ đón bạn ở khách sạn.
+drop off|/ˌdrɑp ˈɔf/|cho xuống, thả xuống|Please drop me off here.|Cho tôi xuống đây.
+fare|/fɛr/|tiền vé, tiền xe|How much is the fare?|Tiền xe bao nhiêu?
+get lost|/ˌɡɛt ˈlɔst/|bị lạc|I got lost on the way here.|Tôi bị lạc trên đường đến đây.
+nearby|/ˌnɪrˈbaɪ/|gần đây|Is there a pharmacy nearby?|Gần đây có nhà thuốc không?
+@ Hỏi đường đến nhà máy|Minh|Người đi đường
+A> Excuse me, how do I get to the furniture factory?|Xin lỗi, đi đến nhà máy nội thất thế nào ạ?
+B> Go straight and turn left at the traffic light.|Đi thẳng rồi rẽ trái ở đèn giao thông.
+A> Turn left at the light. Is it far?|Rẽ trái ở đèn. Có xa không ạ?
+B> Not really. It's about ten minutes by car.|Không xa lắm. Khoảng mười phút đi xe.
+A> Is it near the gas station?|Nó có gần trạm xăng không?
+B> Yes, it's right across from it.|Có, ngay đối diện trạm xăng.
+A> Great, thank you for your help.|Tuyệt, cảm ơn bạn đã giúp.
+B> No problem. Drive safely.|Không có gì. Lái xe cẩn thận nhé.
+
+# schedule|d|Hẹn lịch, thời gian
+Are you available?|/ɑr ju əˈveɪləbəl/|Bạn có rảnh không?|Are you available on Friday?|Thứ Sáu bạn có rảnh không?
+appointment|/əˈpɔɪntmənt/|cuộc hẹn|I have an appointment at three.|Tôi có cuộc hẹn lúc ba giờ.
+reschedule|/riˈskɛdʒul/|dời lịch|Can we reschedule the meeting?|Mình dời lịch họp được không?
+deadline|/ˈdɛdˌlaɪn/|hạn chót|The deadline is next Monday.|Hạn chót là thứ Hai tới.
+on time|/ɑn ˈtaɪm/|đúng giờ, đúng hạn|We delivered the parts on time.|Chúng tôi đã giao chi tiết đúng hạn.
+running late|/ˌrʌnɪŋ ˈleɪt/|sắp bị trễ|Sorry, I'm running late.|Xin lỗi, tôi sắp trễ mất.
+What time works for you?|/wʌt ˈtaɪm wɝks fɚ ju/|Mấy giờ thì tiện cho bạn?|What time works for you tomorrow?|Ngày mai mấy giờ thì tiện cho bạn?
+cancel|/ˈkænsəl/|hủy|I need to cancel our meeting.|Tôi cần hủy cuộc họp.
+postpone|/poʊstˈpoʊn/|hoãn lại|They postponed the visit.|Họ đã hoãn chuyến thăm.
+in advance|/ɪn ədˈvæns/|trước|Please tell me two days in advance.|Vui lòng báo tôi trước hai ngày.
+as soon as possible|/əz ˌsun əz ˈpɑsəbəl/|càng sớm càng tốt|Please reply as soon as possible.|Vui lòng trả lời càng sớm càng tốt.
+by Friday|/baɪ ˈfraɪdeɪ/|chậm nhất là thứ Sáu|I will finish it by Friday.|Chậm nhất thứ Sáu tôi sẽ làm xong.
+the day after tomorrow|/ðə ˌdeɪ ˈæftɚ təˈmɑroʊ/|ngày kia|Let's meet the day after tomorrow.|Ngày kia mình gặp nhau nhé.
+half an hour|/ˌhæf ən ˈaʊɚ/|nửa tiếng|The call will take half an hour.|Cuộc gọi sẽ mất nửa tiếng.
+confirm|/kənˈfɝm/|xác nhận|Please confirm the date.|Vui lòng xác nhận ngày.
+busy|/ˈbɪzi/|bận|I'm busy this afternoon.|Chiều nay tôi bận.
+remind|/rɪˈmaɪnd/|nhắc|Please remind me about the call.|Nhớ nhắc tôi về cuộc gọi nhé.
+@ Dời lịch họp|Minh|Sarah
+A> Hi Sarah, are you available on Thursday?|Chào Sarah, thứ Năm bạn rảnh không?
+B> I'm busy in the morning. What about the afternoon?|Buổi sáng tôi bận. Buổi chiều được không?
+A> The afternoon is fine. Does two o'clock work for you?|Buổi chiều được. Hai giờ có tiện cho bạn không?
+B> Could we make it three? I have another call.|Ba giờ được không? Tôi có một cuộc gọi khác.
+A> Sure, three o'clock is fine.|Được, ba giờ cũng ổn.
+B> How long will it take?|Sẽ mất bao lâu?
+A> About half an hour. I'll send you an invitation.|Khoảng nửa tiếng. Tôi sẽ gửi lời mời cho bạn.
+B> Perfect. See you on Thursday.|Tuyệt. Hẹn gặp bạn thứ Năm.
+
+# office|d|Nói chuyện với đồng nghiệp
+Could you help me with|/kʊd ju ˈhɛlp mi wɪð/|Bạn giúp tôi việc ... được không|Could you help me with this file?|Bạn giúp tôi file này được không?
+work on|/ˈwɝk ɑn/|làm, xử lý (công việc)|I'm working on the new model.|Tôi đang làm mẫu mới.
+take a break|/ˌteɪk ə ˈbreɪk/|nghỉ giải lao|Let's take a break.|Mình nghỉ giải lao đi.
+day off|/ˌdeɪ ˈɔf/|ngày nghỉ|I have a day off tomorrow.|Mai tôi được nghỉ một ngày.
+overtime|/ˈoʊvɚˌtaɪm/|tăng ca|We worked overtime last week.|Tuần trước chúng tôi tăng ca.
+figure out|/ˌfɪɡjɚ ˈaʊt/|tìm ra, hiểu ra|I can't figure out the problem.|Tôi không tìm ra vấn đề.
+be in charge of|/bi ɪn ˈtʃɑrdʒ əv/|phụ trách|She is in charge of quality.|Cô ấy phụ trách chất lượng.
+update|/ˈʌpˌdeɪt/|thông tin cập nhật|Do you have any updates?|Bạn có cập nhật gì không?
+suggestion|/səɡˈdʒɛstʃən/|đề xuất, gợi ý|That's a good suggestion.|Đó là một đề xuất hay.
+I agree|/aɪ əˈɡri/|Tôi đồng ý|I agree with your idea.|Tôi đồng ý với ý tưởng của bạn.
+I'm not sure|/aɪm nɑt ˈʃʊr/|Tôi không chắc|I'm not sure about this size.|Tôi không chắc về kích thước này.
+Good job|/ˌɡʊd ˈdʒɑb/|Làm tốt lắm|Good job on the presentation!|Bài thuyết trình làm tốt lắm!
+mistake|/mɪˈsteɪk/|lỗi, sai sót|Sorry, that was my mistake.|Xin lỗi, đó là lỗi của tôi.
+take a look at|/ˌteɪk ə ˈlʊk æt/|xem qua|Could you take a look at this?|Bạn xem qua cái này được không?
+in a hurry|/ɪn ə ˈhɝi/|đang vội|Sorry, I'm in a hurry.|Xin lỗi, tôi đang vội.
+almost done|/ˈɔlmoʊst ˈdʌn/|gần xong|The drawing is almost done.|Bản vẽ gần xong rồi.
+Never mind|/ˌnɛvɚ ˈmaɪnd/|Không sao, bỏ qua đi|Never mind, I found it.|Không sao, tôi tìm thấy rồi.
+@ Nhờ đồng nghiệp giúp|Minh|David
+A> Hi David, do you have a minute?|Chào David, bạn có rảnh một phút không?
+B> Sure, what's up?|Có, có chuyện gì vậy?
+A> Could you take a look at this drawing? Something is wrong.|Bạn xem qua bản vẽ này được không? Có gì đó sai.
+B> Let me see. I think this dimension is missing.|Để tôi xem. Tôi nghĩ thiếu kích thước này.
+A> Oh, you're right. That was my mistake.|Ồ, đúng rồi. Lỗi của tôi.
+B> Don't worry about it. When is the deadline?|Đừng lo. Hạn chót là khi nào?
+A> By the end of today, but I'm almost done.|Cuối ngày hôm nay, nhưng tôi gần xong rồi.
+B> Great. Let me know if you need more help.|Tốt. Cần giúp thêm thì nói tôi nhé.
+
+# frame|f|Khung sofa và ghế
+frame|/freɪm/|khung|The sofa frame is made of plywood.|Khung sofa làm bằng ván ép.
+armrest|/ˈɑrmˌrɛst/|tay vịn|The armrest is too low.|Tay vịn thấp quá.
+backrest|/ˈbækˌrɛst/|tựa lưng|The backrest needs more support.|Tựa lưng cần được đỡ chắc hơn.
+seat depth|/ˈsit ˌdɛpθ/|chiều sâu mặt ngồi|Please check the seat depth.|Vui lòng kiểm tra chiều sâu mặt ngồi.
+seat height|/ˈsit ˌhaɪt/|chiều cao mặt ngồi|The seat height is eighteen inches.|Chiều cao mặt ngồi là mười tám inch.
+front rail|/ˈfrʌnt ˌreɪl/|thanh ngang trước|The front rail supports the springs.|Thanh ngang trước đỡ lò xo.
+back rail|/ˈbæk ˌreɪl/|thanh ngang sau|Attach the back rail first.|Lắp thanh ngang sau trước.
+side panel|/ˈsaɪd ˌpænəl/|tấm hông|The side panels are the same size.|Các tấm hông có cùng kích thước.
+slat|/slæt/|nan, thanh nan|One of the slats is broken.|Một thanh nan bị gãy.
+corner block|/ˈkɔrnɚ ˌblɑk/|ke góc gỗ, bọ góc|Add a corner block for strength.|Thêm ke góc để tăng độ cứng.
+sofa leg|/ˈsoʊfə ˌlɛɡ/|chân sofa|The sofa legs are not level.|Các chân sofa không bằng nhau.
+center support|/ˈsɛntɚ səˌpɔrt/|thanh / chân đỡ giữa|A long sofa needs a center support.|Sofa dài cần có thanh đỡ giữa.
+webbing|/ˈwɛbɪŋ/|dây đai (đỡ mặt ngồi)|The webbing is stretched across the seat.|Dây đai được căng ngang mặt ngồi.
+sinuous spring|/ˈsɪnjuəs ˌsprɪŋ/|lò xo zigzag|We use sinuous springs in the seat.|Chúng tôi dùng lò xo zigzag ở mặt ngồi.
+foam|/foʊm/|mút xốp|The foam is too soft.|Mút mềm quá.
+upholstery|/ʌpˈhoʊlstəri/|phần bọc (vải, da)|The upholstery covers the staples.|Lớp bọc che các ghim bấm.
+sturdy|/ˈstɝdi/|chắc chắn|This chair is light but sturdy.|Chiếc ghế này nhẹ nhưng chắc chắn.
+@ Bàn về khung sofa mới|Khách hàng|Minh
+A> How is the new sofa frame coming along?|Khung sofa mới tiến triển thế nào rồi?
+B> It's almost done. We changed the front rail.|Gần xong rồi. Chúng tôi đã đổi thanh ngang trước.
+A> Why did you change it?|Tại sao bạn đổi?
+B> The old one was too weak in the middle.|Thanh cũ quá yếu ở giữa.
+A> Does it need a center support?|Nó có cần thanh đỡ giữa không?
+B> Yes, because the seat is very long.|Có, vì mặt ngồi rất dài.
+A> Will that change the seat height?|Việc đó có làm đổi chiều cao mặt ngồi không?
+B> No, the seat height stays the same.|Không, chiều cao mặt ngồi giữ nguyên.
+
+# wood|f|Gỗ và ván
+plywood|/ˈplaɪˌwʊd/|ván ép, gỗ dán|Plywood is strong and stable.|Ván ép chắc và ổn định.
+solid wood|/ˌsɑlɪd ˈwʊd/|gỗ tự nhiên, gỗ đặc|The legs are solid wood.|Chân làm bằng gỗ tự nhiên.
+hardwood|/ˈhɑrdˌwʊd/|gỗ cứng (cây lá rộng)|Oak is a hardwood.|Sồi là một loại gỗ cứng.
+softwood|/ˈsɔftˌwʊd/|gỗ mềm (cây lá kim)|Pine is a softwood.|Thông là một loại gỗ mềm.
+particleboard|/ˈpɑrtɪkəlˌbɔrd/|ván dăm|Particleboard is cheaper than plywood.|Ván dăm rẻ hơn ván ép.
+fiberboard|/ˈfaɪbɚˌbɔrd/|ván sợi (như MDF)|Fiberboard has a smooth surface.|Ván sợi có bề mặt mịn.
+veneer|/vəˈnɪr/|lớp gỗ lạng, veneer|The veneer is peeling off.|Lớp veneer đang bị bong.
+grain direction|/ˈɡreɪn dəˌrɛkʃən/|hướng vân gỗ|Check the grain direction before cutting.|Kiểm tra hướng vân gỗ trước khi cắt.
+thickness|/ˈθɪknəs/|độ dày|What is the thickness of this board?|Tấm ván này dày bao nhiêu?
+sheet|/ʃit/|tấm (ván)|We need twelve sheets of plywood.|Chúng tôi cần mười hai tấm ván ép.
+moisture content|/ˈmɔɪstʃɚ ˌkɑntɛnt/|độ ẩm (của gỗ)|The moisture content is too high.|Độ ẩm của gỗ quá cao.
+warp|/wɔrp/|cong vênh|Wet boards can warp.|Ván ướt có thể bị cong vênh.
+crack|/kræk/|vết nứt; nứt|There is a crack in the wood.|Có một vết nứt trên gỗ.
+knot|/nɑt/|mắt gỗ|Avoid the knot when you cut.|Tránh mắt gỗ khi cắt.
+edge banding|/ˈɛdʒ ˌbændɪŋ/|nẹp cạnh, dán cạnh|The edge banding matches the color.|Nẹp cạnh khớp với màu.
+sand|/sænd/|chà nhám|Sand the edges until they are smooth.|Chà nhám các cạnh đến khi mịn.
+finish|/ˈfɪnɪʃ/|lớp hoàn thiện (sơn, dầu)|This table has a matte finish.|Chiếc bàn này có lớp hoàn thiện mờ.
+@ Chọn vật liệu|Minh|Nhà cung cấp
+A> What kind of plywood do you have?|Bên bạn có loại ván ép nào?
+B> We have birch and poplar in different thicknesses.|Chúng tôi có bạch dương và dương với nhiều độ dày.
+A> Which one is better for a sofa frame?|Loại nào tốt hơn cho khung sofa?
+B> Birch is stronger, but it costs more.|Bạch dương chắc hơn, nhưng đắt hơn.
+A> What is the moisture content?|Độ ẩm là bao nhiêu?
+B> I'll send you the test report today.|Hôm nay tôi sẽ gửi báo cáo kiểm tra cho bạn.
+A> Good. Could you also send us a sample?|Tốt. Bạn gửi cho chúng tôi một mẫu được không?
+B> Of course. You will get it by Friday.|Tất nhiên. Chậm nhất thứ Sáu bạn sẽ nhận được.
+
+# joint|f|Hardware và mối ghép
+screw|/skru/|vít|Tighten the screws by hand.|Siết vít bằng tay.
+bolt|/boʊlt/|bu lông|This bolt is too short.|Bu lông này ngắn quá.
+nut|/nʌt/|đai ốc|Put the nut on the bolt.|Vặn đai ốc vào bu lông.
+T-nut|/ˈti ˌnʌt/|ốc cấy chữ T, tán T|Insert the T-nut from the back.|Đóng ốc cấy chữ T từ mặt sau.
+washer|/ˈwɑʃɚ/|vòng đệm, long đền|Don't forget the washer.|Đừng quên vòng đệm.
+staple|/ˈsteɪpəl/|ghim bấm|The staples must not stick out.|Ghim bấm không được nhô ra.
+hinge|/hɪndʒ/|bản lề|The hinge makes a noise.|Bản lề phát ra tiếng kêu.
+bracket|/ˈbrækɪt/|pát, ke, giá đỡ|Use a metal bracket at the corner.|Dùng ke kim loại ở góc.
+dowel|/ˈdaʊəl/|chốt gỗ|The dowels hold the two parts together.|Các chốt gỗ giữ hai chi tiết với nhau.
+mortise and tenon|/ˌmɔrtɪs ən ˈtɛnən/|mộng âm dương|The mortise and tenon joint is very strong.|Mối ghép mộng âm dương rất chắc.
+slot|/slɑt/|rãnh, khe (để cài)|The tab fits into the slot.|Tai cài vừa khít vào rãnh.
+groove|/ɡruv/|rãnh dài|Cut a groove along the edge.|Cắt một rãnh dọc theo cạnh.
+pilot hole|/ˈpaɪlət ˌhoʊl/|lỗ khoan mồi|Drill a pilot hole first.|Khoan lỗ mồi trước.
+countersink|/ˈkaʊntɚˌsɪŋk/|khoét loe miệng lỗ (cho đầu vít chìm)|Countersink the hole for the screw head.|Khoét loe miệng lỗ cho đầu vít.
+Allen key|/ˈælən ˌki/|lục giác, khóa lục giác|You need an Allen key to assemble it.|Bạn cần khóa lục giác để lắp nó.
+glue|/ɡlu/|keo dán|Wait until the glue is dry.|Chờ đến khi keo khô.
+recliner mechanism|/rɪˈklaɪnɚ ˌmɛkəˌnɪzəm/|cơ cấu ngả (ghế thư giãn)|The recliner mechanism hits the frame.|Cơ cấu ngả bị chạm vào khung.
+@ Lỗi khi lắp ráp|Thợ lắp|Minh
+A> We have a problem with the assembly.|Chúng tôi gặp vấn đề khi lắp ráp.
+B> What's the problem?|Vấn đề gì vậy?
+A> The bolt doesn't reach the T-nut.|Bu lông không tới được ốc cấy.
+B> Which bolt are you using?|Bạn đang dùng bu lông nào?
+A> The short one from this bag.|Cái ngắn trong túi này.
+B> That's the wrong bag. Please use the longer bolt.|Nhầm túi rồi. Hãy dùng bu lông dài hơn.
+A> Do I need a washer as well?|Tôi có cần thêm vòng đệm không?
+B> Yes, and don't tighten it too much.|Có, và đừng siết chặt quá.
+
+# cnc|f|Cắt CNC và gia công
+CNC machine|/ˌsi ɛn ˈsi məˌʃin/|máy CNC|The CNC machine is running now.|Máy CNC đang chạy.
+router bit|/ˈraʊtɚ ˌbɪt/|dao phay (gỗ)|Change the router bit, please.|Vui lòng thay dao phay.
+cutting path|/ˈkʌtɪŋ ˌpæθ/|đường cắt, đường chạy dao|The cutting path is not closed.|Đường cắt không khép kín.
+nesting|/ˈnɛstɪŋ/|xếp chi tiết lên tấm|Good nesting saves material.|Xếp chi tiết tốt giúp tiết kiệm vật liệu.
+layer|/ˈleɪɚ/|lớp (layer)|Put the holes on a different layer.|Đặt các lỗ sang một layer khác.
+drill|/drɪl/|khoan|Drill four holes in this panel.|Khoan bốn lỗ trên tấm này.
+pocket|/ˈpɑkɪt/|hốc phay (không xuyên)|The pocket is not deep enough.|Hốc phay chưa đủ sâu.
+through hole|/ˈθru ˌhoʊl/|lỗ xuyên|Is this a through hole?|Đây có phải lỗ xuyên không?
+blind hole|/ˈblaɪnd ˌhoʊl/|lỗ không xuyên|The dowel goes into a blind hole.|Chốt gỗ đi vào lỗ không xuyên.
+depth|/dɛpθ/|độ sâu|What is the depth of this groove?|Rãnh này sâu bao nhiêu?
+feed rate|/ˈfid ˌreɪt/|tốc độ tiến dao|Reduce the feed rate a little.|Giảm tốc độ tiến dao một chút.
+spindle speed|/ˈspɪndəl ˌspid/|tốc độ trục chính|The spindle speed is too high.|Tốc độ trục chính quá cao.
+clamp|/klæmp/|kẹp|Clamp the board before cutting.|Kẹp tấm ván trước khi cắt.
+burr|/bɝ/|ba via, xờm|Remove the burrs after cutting.|Loại bỏ ba via sau khi cắt.
+waste|/weɪst/|phế liệu, hao hụt|We need to reduce waste.|Chúng ta cần giảm hao hụt.
+cut out|/ˌkʌt ˈaʊt/|cắt ra|Cut out all the parts first.|Cắt hết các chi tiết ra trước.
+setup|/ˈsɛtˌʌp/|gá đặt, chuẩn bị máy|The setup takes twenty minutes.|Việc gá đặt mất hai mươi phút.
+@ Trao đổi với thợ CNC|Thợ CNC|Minh
+A> I can't cut this file. One path is open.|Tôi không cắt được file này. Có một đường bị hở.
+B> Which part is it on?|Ở chi tiết nào vậy?
+A> It's on the side panel, near the slot.|Ở tấm hông, gần rãnh cài.
+B> Okay, I'll fix it right away.|Được, tôi sẽ sửa ngay.
+A> Also, are these holes through holes?|Ngoài ra, các lỗ này có xuyên không?
+B> No, they are blind holes. Please check the layer.|Không, là lỗ không xuyên. Bạn kiểm tra layer nhé.
+A> Got it. How many sheets do we need?|Hiểu rồi. Chúng ta cần bao nhiêu tấm?
+B> Six sheets. I'll send the new file in ten minutes.|Sáu tấm. Tôi sẽ gửi file mới trong mười phút nữa.
+
+# drawing|f|Bản vẽ và dung sai
+drawing|/ˈdrɔɪŋ/|bản vẽ|Please send me the latest drawing.|Vui lòng gửi tôi bản vẽ mới nhất.
+dimension|/dəˈmɛnʃən/|kích thước|One dimension is missing.|Thiếu một kích thước.
+tolerance|/ˈtɑlərəns/|dung sai|The tolerance is too tight.|Dung sai quá chặt.
+front view|/ˌfrʌnt ˈvju/|hình chiếu đứng|Look at the front view.|Hãy xem hình chiếu đứng.
+side view|/ˌsaɪd ˈvju/|hình chiếu cạnh|The side view shows the angle.|Hình chiếu cạnh cho thấy góc nghiêng.
+top view|/ˌtɑp ˈvju/|hình chiếu bằng|The top view is on page two.|Hình chiếu bằng ở trang hai.
+section view|/ˈsɛkʃən ˌvju/|mặt cắt|Please add a section view here.|Vui lòng thêm một mặt cắt ở đây.
+exploded view|/ɪkˌsploʊdɪd ˈvju/|hình phân rã, bung chi tiết|The exploded view shows every part.|Hình phân rã thể hiện mọi chi tiết.
+scale|/skeɪl/|tỷ lệ|What is the scale of this drawing?|Bản vẽ này tỷ lệ bao nhiêu?
+bill of materials|/ˌbɪl əv məˈtɪriəlz/|bảng kê vật tư (BOM)|The bill of materials lists all the parts.|Bảng kê vật tư liệt kê mọi chi tiết.
+quantity|/ˈkwɑntəti/|số lượng|Please check the quantity.|Vui lòng kiểm tra số lượng.
+diameter|/daɪˈæmətɚ/|đường kính|What is the diameter of the hole?|Đường kính lỗ là bao nhiêu?
+radius|/ˈreɪdiəs/|bán kính|Increase the corner radius.|Tăng bán kính góc.
+angle|/ˈæŋɡəl/|góc|The back angle is too small.|Góc tựa lưng nhỏ quá.
+revision|/rɪˈvɪʒən/|bản sửa đổi, phiên bản|Which revision are you using?|Bạn đang dùng bản sửa đổi nào?
+gap|/ɡæp/|khe hở|Leave a small gap between the parts.|Để một khe hở nhỏ giữa các chi tiết.
+clearance|/ˈklɪrəns/|khoảng hở (để không chạm)|There is not enough clearance.|Khoảng hở không đủ.
+@ Hỏi lại về bản vẽ|Kỹ thuật nhà máy|Minh
+A> I have a question about the drawing.|Tôi có câu hỏi về bản vẽ.
+B> Sure. Which page are you looking at?|Vâng. Bạn đang xem trang nào?
+A> Page two. The hole diameter is missing.|Trang hai. Thiếu đường kính lỗ.
+B> Sorry about that. It should be ten millimeters.|Xin lỗi về việc đó. Đúng ra là mười milimét.
+A> And what is the tolerance for the slot?|Còn dung sai của rãnh là bao nhiêu?
+B> Let me check with my team and get back to you.|Để tôi hỏi lại nhóm rồi phản hồi bạn.
+A> Thanks. Will you send a new revision?|Cảm ơn. Bạn sẽ gửi bản sửa đổi mới chứ?
+B> Yes, I'll send it this afternoon.|Vâng, chiều nay tôi sẽ gửi.
+
+# quality|f|Chất lượng, khách hàng, nhà máy
+sample|/ˈsæmpəl/|hàng mẫu|The customer approved the sample.|Khách đã duyệt hàng mẫu.
+prototype|/ˈproʊtəˌtaɪp/|mẫu thử|We will build a prototype first.|Chúng tôi sẽ làm mẫu thử trước.
+defect|/ˈdiˌfɛkt/|lỗi, khuyết tật|We found a defect on the arm.|Chúng tôi phát hiện một lỗi ở tay vịn.
+scratch|/skrætʃ/|vết xước|There is a scratch on the leg.|Có vết xước trên chân ghế.
+loose|/lus/|lỏng|One of the screws is loose.|Một con vít bị lỏng.
+wobble|/ˈwɑbəl/|lung lay, cập kênh|The chair wobbles on a flat floor.|Ghế bị cập kênh trên sàn phẳng.
+squeak|/skwik/|kêu cót két|The seat squeaks when I sit down.|Mặt ngồi kêu cót két khi tôi ngồi xuống.
+inspection|/ɪnˈspɛkʃən/|việc kiểm tra|The final inspection is tomorrow.|Kiểm tra cuối cùng là ngày mai.
+load test|/ˈloʊd ˌtɛst/|thử tải|The frame passed the load test.|Khung đã đạt thử tải.
+approve|/əˈpruv/|phê duyệt|Please approve the drawing.|Vui lòng phê duyệt bản vẽ.
+quote|/kwoʊt/|báo giá|Could you send us a quote?|Bạn gửi báo giá cho chúng tôi được không?
+lead time|/ˈlid ˌtaɪm/|thời gian từ đặt đến giao hàng|What is the lead time for this order?|Đơn này bao lâu thì giao được?
+shipment|/ˈʃɪpmənt/|lô hàng|The shipment will arrive next week.|Lô hàng sẽ đến vào tuần sau.
+packaging|/ˈpækɪdʒɪŋ/|bao bì, đóng gói|The packaging was damaged.|Bao bì bị hư hại.
+requirement|/rɪˈkwaɪrmənt/|yêu cầu|Does it meet the customer's requirements?|Nó có đáp ứng yêu cầu của khách không?
+replace|/rɪˈpleɪs/|thay thế|We will replace the broken parts.|Chúng tôi sẽ thay các chi tiết bị hỏng.
+mass production|/ˌmæs prəˈdʌkʃən/|sản xuất hàng loạt|We are ready for mass production.|Chúng tôi sẵn sàng sản xuất hàng loạt.
+@ Khách phản hồi hàng mẫu|Khách hàng|Minh
+A> We received the sample yesterday.|Hôm qua chúng tôi đã nhận hàng mẫu.
+B> Great. What do you think of it?|Tuyệt. Bạn thấy thế nào?
+A> It looks nice, but it wobbles a little.|Trông đẹp, nhưng hơi cập kênh.
+B> I'm sorry to hear that. Could you send me a video?|Rất tiếc về việc đó. Bạn gửi video cho tôi được không?
+A> Sure. I think one leg is shorter.|Được. Tôi nghĩ một chân bị ngắn hơn.
+B> We'll check it and send you a new sample.|Chúng tôi sẽ kiểm tra và gửi mẫu mới cho bạn.
+A> How long will that take?|Việc đó mất bao lâu?
+B> I'll confirm the date by tomorrow.|Chậm nhất ngày mai tôi sẽ xác nhận ngày.
+</script>
+
+<script>
+"use strict";
+/* ---------- Doc noi dung ---------- */
+const TOPICS=[],ITEMS=[];
+(function(){let t=null;
+  for(const raw of document.getElementById('data').textContent.split(/\r?\n/)){
+    const l=raw.trim();if(!l)continue;
+    if(l.startsWith('# ')){const p=l.slice(2).split('|');t={id:p[0],g:p[1],name:p[2],dlg:null};TOPICS.push(t)}
+    else if(l.startsWith('@ ')){const p=l.slice(2).split('|');t.dlg={title:p[0],A:p[1],B:p[2],lines:[]}}
+    else if(/^[AB]> /.test(l)){const p=l.slice(3).split('|');t.dlg.lines.push({r:l[0],en:p[0],vi:p[1]})}
+    else{const p=l.split('|');ITEMS.push({id:t.id+':'+p[0],t:t.id,en:p[0],ipa:p[1],vi:p[2],ex:p[3],exv:p[4]})}
+  }})();
+
+/* ---------- Luu tru ---------- */
+const KEY='hoc_tieng_anh_v1',STEP=[0,1,3,7,14,30,60],KNOWN=4,LISTEN_N=8;
+const DEF={newPerDay:10,rate:.9,voice:'',front:'en',topic:'all',vi:false};
+let S=blank(),saveErr=false;
+function blank(){return{app:'hoc_tieng_anh',cards:{},days:{},mine:[],vids:[],set:{...DEF}}}
+function clean(o){ // chi nhan du lieu dung dang
+  if(!o||o.app!=='hoc_tieng_anh'||typeof o.cards!=='object'||!o.cards)return null;
+  const n=blank(),num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d,isD=s=>/^\d{4}-\d\d-\d\d$/.test(s);
+  for(const[k,c]of Object.entries(o.cards))if(c&&isD(c.due))n.cards[k]={b:Math.round(num(c.b,0,6,0)),due:c.due,miss:num(c.miss,0,1e6,0)};
+  for(const[k,d]of Object.entries(o.days||{}))if(isD(k)&&d)n.days[k]={n:num(d.n,0,1e6,0),r:num(d.r,0,1e6,0),l:num(d.l,0,1e6,0),t:num(d.t,0,1e6,0),s:num(d.s,0,1e6,0)};
+  if(Array.isArray(o.vids))for(const v of o.vids)if(v&&/^[\w-]{11}$/.test(v.id)&&Array.isArray(v.segs)){const g=v.segs.filter(s=>Array.isArray(s)&&s[0]>=0&&s[1]>s[0]&&typeof s[2]==='string').map(s=>[+s[0],+s[1],s[2],...(typeof s[3]==='string'&&s[3]?[s[3],s[4]?1:0]:[])]);if(g.length) // cau: [dau, cuoi, tieng Anh, tieng Viet, 1 = tu go]
+n.vids.push({id:v.id,title:String(v.title||''),segs:g,at:Math.round(num(v.at,0,g.length-1,0))})}
+  if(Array.isArray(o.mine))for(const m of o.mine)if(m&&m.id&&m.en&&m.vi)n.mine.push({id:String(m.id),t:'mine',en:String(m.en),ipa:String(m.ipa||''),vi:String(m.vi),ex:String(m.ex||''),exv:String(m.exv||'')});
+  const s=o.set||{};n.set={newPerDay:num(s.newPerDay,1,50,10),rate:num(s.rate,.5,1.2,.9),voice:String(s.voice||''),front:s.front==='vi'?'vi':'en',topic:String(s.topic||'all'),vi:!!s.vi};
+  if(!['all','d','f','mine'].includes(n.set.topic)&&!TOPICS.some(t=>t.id===n.set.topic))n.set.topic='all';
+  return n}
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=clean(JSON.parse(r))||S}catch(e){saveErr=true}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));saveErr=false}catch(e){saveErr=true}}
+load();
+
+/* ---------- Tien ich ---------- */
+const $=q=>document.querySelector(q),main=$('#main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>fmt(new Date());
+function addDays(s,n){const[y,m,d]=s.split('-').map(Number);return fmt(new Date(y,m-1,d+n))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const all=()=>S.mine.concat(ITEMS);
+const day=()=>S.days[today()]||{n:0,r:0,l:0,t:0};
+function count(k){const d=today();S.days[d]=S.days[d]||{n:0,r:0,l:0,t:0,s:0};S.days[d][k]=(S.days[d][k]||0)+1}
+function inTopic(it,f=S.set.topic){if(f==='all')return true;if(f==='d'||f==='f')return TOPICS.some(t=>t.id===it.t&&t.g===f);return it.t===f}
+function topicOpts(sel,mine=true){const o=(v,n)=>`<option value="${v}"${v===sel?' selected':''}>${esc(n)}</option>`;
+  return o('all','Tất cả chủ đề')+o('d','Tất cả: hằng ngày')+o('f','Tất cả: nội thất')+(mine?o('mine','Từ của tôi'):'')+TOPICS.map(t=>o(t.id,(t.g==='d'?'Hằng ngày: ':'Nội thất: ')+t.name)).join('')}
+function dueList(){const d=today();return all().filter(i=>inTopic(i)&&S.cards[i.id]&&S.cards[i.id].due<=d)}
+function newList(){const f=all().filter(i=>inTopic(i)&&!S.cards[i.id]),g=x=>f.filter(i=>TOPICS.some(t=>t.id===i.t&&t.g===x)),a=g('d'),b=g('f'),r=f.filter(i=>i.t==='mine');
+  for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])r.push(a[i]);if(b[i])r.push(b[i])}return r}
+const newLeft=()=>Math.min(newList().length,Math.max(0,S.set.newPerDay-day().n));
+function streak(){let d=today(),n=0;if(!S.days[d])d=addDays(d,-1);while(S.days[d]){n++;d=addDays(d,-1)}return n}
+
+/* ---------- Giong doc ---------- */
+let voices=[],spN=0;
+function readVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[]}
+function voice(){return voices.find(v=>v.voiceURI===S.set.voice)||voices.find(v=>v.localService&&/zira/i.test(v.name))||voices.find(v=>v.localService&&/en.US/i.test(v.lang))||voices.find(v=>v.localService)||null}
+function hush(){spN++;if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(text,k=1){return new Promise(res=>{const v=voice();hush();const n=spN;if(!v)return res(false);
+  const u=new SpeechSynthesisUtterance(text),r=S.set.rate*k;u.voice=v;u.lang=v.lang;u.rate=r;
+  const t=setTimeout(()=>res(false),4000+text.length*160/r);u.onend=()=>{clearTimeout(t);res(true)};u.onerror=()=>{clearTimeout(t);res(false)};
+  window._u=u;setTimeout(()=>{if(n!==spN){clearTimeout(t);return res(false)}speechSynthesis.speak(u)},60)})}
+readVoices();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{const h=voices.length;readVoices();if(view==='set'||(!h&&view==='home'))render()};
+
+/* ---------- Thu am: chi giu trong bo nho, mat khi roi trang luyen ----------
+   Giu mot luong micro dung chung (tat tieng giua hai lan thu) de khong hoi quyen o moi cau.
+   Mo dang file:// thi giu den khi dong tab, vi Chrome khong nho quyen cho file. */
+const LOCAL=location.protocol!=='file:'; // ban web
+let rec=null,recBusy=false,mic=null;
+const micLive=()=>!!mic&&mic.getAudioTracks().some(t=>t.readyState==='live');
+function micOn(v){if(mic)mic.getAudioTracks().forEach(t=>t.enabled=v)}
+function freeMic(){if(mic&&LOCAL&&!rec){mic.getTracks().forEach(t=>t.stop());mic=null}}
+function stopRec(){if(rec&&rec.state!=='inactive')rec.stop()}
+async function startRec(cb,ok,started){if(recBusy||rec)return;recBusy=true;
+  try{if(!micLive())mic=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){recBusy=false;if(ok())cb(null,'Chưa dùng được micro. Hãy cho phép micro ở biểu tượng cạnh thanh địa chỉ, rồi thử lại.');return}
+  recBusy=false;if(!ok()){micOn(false);if(view!=='talk'&&view!=='shadow')freeMic();return}
+  micOn(true);const parts=[],m=new MediaRecorder(mic);rec=m;m.ondataavailable=e=>parts.push(e.data);
+  m.onstop=()=>{rec=null;micOn(false);if(view!=='talk'&&view!=='shadow')freeMic();if(ok())cb(URL.createObjectURL(new Blob(parts,{type:m.mimeType})))};
+  m.start();render();if(started)started()}
+let player=null;function play(u){hush();if(player)player.pause();player=new Audio(u);player.play().catch(()=>{})}
+
+/* ---------- Dieu huong ---------- */
+const NAV=[['home','Hôm nay'],['flash','Thẻ từ'],['listen','Nghe'],['talk','Hội thoại'],['shadow','Shadowing'],['words','Danh sách từ'],['set','Cài đặt, sao lưu']];
+let view='home',F=null,L=null,D=null,W={q:'',t:'all',edit:null,form:false},note='';
+function go(v){hush();if(player)player.pause();if(D){D.tok++;Object.values(D.rec).forEach(u=>URL.revokeObjectURL(u))}closeVid();view=v;stopRec();if(v!=='talk'&&v!=='shadow')freeMic();F=L=D=null;note='';VF=false;
+  if(v==='flash')startFlash();if(v==='listen')L={mode:null};render();window.scrollTo(0,0)}
+function render(){if(view==='shadow'&&V&&$('#yt')){drawShadow();return} // ve lai ca trang se lam mat video dang phat
+  main.classList.toggle('wide',view==='shadow'&&!!V);$('#nav').innerHTML='<b>Học tiếng Anh</b>'+NAV.map(n=>`<button data-a="go" data-v="${n[0]}"${view===n[0]?' class="on" aria-current="page"':''}>${n[1]}</button>`).join('');
+  main.innerHTML=(saveErr?'<div class="warn" role="alert">Trình duyệt không cho lưu tiến độ. Hãy mở app bằng Chrome hoặc Edge ở chế độ bình thường (không ẩn danh).</div>':'')
+   +(!voice()&&['home','listen','talk'].includes(view)?'<div class="warn">Chưa tìm thấy giọng đọc tiếng Anh trên máy. Xem mục Cài đặt để chọn giọng khác.</div>':'')+VIEWS[view]()}
+const VIEWS={};
+
+/* ---------- Hom nay ---------- */
+function nextStep(){const d=day();if(dueList().length+newLeft()>0)return'flash';if(d.l<LISTEN_N)return'listen';if(d.t<1)return'talk';return null}
+const STEPNAME={flash:'Học thẻ từ',listen:'Luyện nghe',talk:'Nói theo hội thoại'};
+VIEWS.home=()=>{const d=day(),du=dueList().length,nw=newLeft(),st=nextStep(),a=all(),seen=a.filter(i=>S.cards[i.id]),kn=seen.filter(i=>S.cards[i.id].b>=KNOWN).length;
+  const weak=seen.filter(i=>S.cards[i.id].miss>0&&S.cards[i.id].b<3).sort((x,y)=>S.cards[y.id].miss-S.cards[x.id].miss).slice(0,8);
+  const row=(k,t,s,ok)=>`<div><span class="t"><b>${t}</b><br><span class="mut small">${s}</span></span>${ok?'<span class="done">Đã xong</span>':''}<button data-a="go" data-v="${k}"${k===st?' class="pri"':''}>${ok?'Học thêm':'Bắt đầu'}</button></div>`;
+  return`<h1>${st?'Bài học hôm nay':'Bạn đã xong bài hôm nay'}</h1><p class="mut">Khoảng 15 phút, làm lần lượt ba phần.</p>
+  <p><label>Chủ đề: <select data-c="topic">${topicOpts(S.set.topic)}</select></label></p>
+  <div class="panel steps">${row('flash','1. Thẻ từ',`${du} từ cần ôn, ${nw} từ mới`,du+nw===0)}${row('listen','2. Nghe',`${Math.min(d.l,LISTEN_N)}/${LISTEN_N} câu`,d.l>=LISTEN_N)}${row('talk','3. Hội thoại',`${Math.min(d.t,1)}/1 hội thoại`,d.t>=1)}</div>
+  <h2>Tiến độ</h2><dl class="stats"><div><dt>ngày học liên tục</dt><dd>${streak()}</dd></div><div><dt>từ đã học</dt><dd>${seen.length}/${a.length}</dd></div><div><dt>từ đã thuộc</dt><dd>${kn}</dd></div></dl>
+  ${weak.length?`<h2>Từ còn yếu</h2>${wordTable(weak)}`:''}`};
+
+/* ---------- The tu ---------- */
+function startFlash(extra){const nw=newList().slice(0,extra?10:newLeft());F={q:shuffle(dueList()).concat(nw),open:false,done:0,total:0};F.total=F.q.length;autoSay()}
+function autoSay(){if(F&&F.q[0]&&(S.set.front==='en'||F.open))speak(F.q[0].en)}
+VIEWS.flash=()=>{const i=F.q[0];if(!i)return`<h1>${F.total?'Xong phần thẻ từ':'Chưa có từ nào cần ôn'}</h1><p>${F.total?`Bạn đã học ${F.total} từ.`:'Các từ đã học sẽ quay lại đúng ngày cần ôn.'}</p>${endBtns(newList().length?'<button data-a="more">Học thêm từ mới</button>':'')}`;
+  const c=S.cards[i.id],en=`<div class="word" lang="en">${esc(i.en)}</div><div class="ipa">${esc(i.ipa)}</div>`,f=S.set.front==='en';
+  return`<div class="row sp"><h1>Thẻ từ</h1><span class="mut">Còn ${F.q.length} thẻ</span></div><div class="bar"><i style="width:${100*F.done/Math.max(1,F.done+F.q.length)}%"></i></div>
+  <div class="panel card">${c?'':'<div class="small mut">Từ mới</div>'}${f?en:`<div class="word">${esc(i.vi)}</div>`}
+  ${F.open?`<div class="ans">${f?`<div class="mean">${esc(i.vi)}</div>`:en}${i.ex?`<p style="margin-top:12px"><span lang="en">${esc(i.ex)}</span><br><span class="mut">${esc(i.exv)}</span></p>`:''}</div>`:''}</div>
+  <div class="row">${F.open?`<button data-a="rate" data-v="0">1. Quên</button><button data-a="rate" data-v="1">2. Khó</button><button data-a="rate" data-v="2" class="pri">3. Nhớ</button>`:'<button data-a="flip" class="pri">Xem đáp án (Space)</button>'}
+  ${f||F.open?`<button data-a="say" data-t="${esc(i.en)}">Nghe từ (R)</button>`:''}${F.open&&i.ex?`<button data-a="say" data-t="${esc(i.ex)}">Nghe câu</button>`:''}</div>`};
+function rate(v){if(!F||!F.open)return;const i=F.q.shift(),old=S.cards[i.id],c=old||{b:0,due:today(),miss:0};
+  if(!F.seen)F.seen=new Set();if(!F.seen.has(i.id)){F.seen.add(i.id);count(old?'r':'n')}
+  if(v===0){c.b=0;c.miss++;c.due=today();F.q.splice(Math.min(3,F.q.length),0,i)}
+  else{if(v===1){c.b=Math.max(1,Math.min(c.b,3));c.due=addDays(today(),1)}else{c.b=Math.min(6,c.b+1);c.due=addDays(today(),STEP[c.b])}F.done++}
+  S.cards[i.id]=c;save();F.open=false;render();autoSay()}
+function endBtns(x=''){const s=nextStep();return`<div class="row">${s&&s!==view?`<button class="pri" data-a="go" data-v="${s}">Tiếp: ${STEPNAME[s]}</button>`:''}${x}<button data-a="go" data-v="home">Về trang Hôm nay</button></div>`}
+
+/* ---------- Nghe ---------- */
+function startListen(mode){let pool=all().filter(i=>inTopic(i)&&S.cards[i.id]);if(pool.length<LISTEN_N)pool=pool.concat(newList().slice(0,LISTEN_N-pool.length));
+  L={mode,q:shuffle(pool).slice(0,LISTEN_N),i:0,ok:0,ans:null};L.total=L.q.length;prepL();render()}
+function prepL(){L.ans=null;const i=L.q[L.i];if(!i)return;if(L.mode==='pick'){const seen=new Set([i.vi]),o=[];
+    for(const x of shuffle(all().filter(x=>x.t===i.t)).concat(shuffle(all())))if(!seen.has(x.vi)&&o.length<3){seen.add(x.vi);o.push(x)}L.opts=shuffle(o.concat(i))}
+  speak(sayL())}
+const sayL=()=>{const i=L.q[L.i];return L.mode==='pick'?i.en:(i.ex||i.en)};
+const words=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/-/g,' ').replace(/[^\p{L}\p{N}' ]/gu,' ').split(/\s+/).filter(Boolean);
+function diff(a,b){const n=a.length,m=b.length,t=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?1+t[i+1][j+1]:Math.max(t[i+1][j],t[i][j+1]);
+  const r=[];let i=0,j=0;while(i<n){if(j<m&&a[i]===b[j]){r.push(true);i++;j++}else if(j<m&&t[i][j+1]>=t[i+1][j])j++;else{r.push(false);i++}}return r}
+VIEWS.listen=()=>{if(!L.mode)return`<h1>Luyện nghe</h1><p class="mut">Mỗi lượt ${LISTEN_N} câu, ưu tiên từ bạn đã học.</p><p><label>Chủ đề: <select data-c="topic">${topicOpts(S.set.topic)}</select></label></p><div class="row"><button class="pri" data-a="lstart" data-v="pick">Nghe và chọn nghĩa</button><button data-a="lstart" data-v="type">Nghe và gõ lại câu</button></div>`;
+  const i=L.q[L.i];if(!i)return L.total?`<h1>Đúng ${L.ok}/${L.total} câu</h1><p class="mut">Những từ sai sẽ được đưa lại vào phần thẻ từ hôm nay.</p>${endBtns('<button data-a="go" data-v="listen">Nghe lượt nữa</button>')}`:`<h1>Chủ đề này chưa có từ</h1><p>Hãy thêm từ trong Danh sách từ, hoặc chọn chủ đề khác.</p>${endBtns()}`;
+  const A=L.ans;let b;
+  if(L.mode==='pick')b=`<div class="opts">${L.opts.map((o,k)=>`<button data-a="pick" data-v="${k}" ${A?'disabled':''} class="${A?(o.id===i.id?'r':k===A.k?'w':''):''}">${k+1}. ${esc(o.vi)}</button>`).join('')}</div>`;
+  else b=A?'':`<form data-f="type" style="margin:16px 0"><label class="fld" for="ty">Gõ câu bạn nghe được</label><input id="ty" type="text" autocomplete="off" spellcheck="false" lang="en"><div class="row" style="margin-top:12px"><button class="pri">Kiểm tra</button></div></form>`;
+  const target=L.mode==='pick'?i.en:(i.ex||i.en);
+  const marks=A&&A.d?A.d.slice():[];
+  const shown=A&&A.d?target.split(/\s+/).map(w=>{const bad=marks.splice(0,words(w).length).includes(false);return bad?`<span class="miss">${esc(w)}</span>`:esc(w)}).join(' '):esc(target);
+  return`<div class="row sp"><h1>${L.mode==='pick'?'Nghe và chọn nghĩa':'Nghe và gõ lại câu'}</h1><span class="mut">Câu ${L.i+1}/${L.total}</span></div><div class="bar"><i style="width:${100*L.i/L.total}%"></i></div>
+  <div class="row"><button data-a="lsay">Nghe lại</button><button data-a="lslow">Nghe chậm</button></div>${b}
+  ${A?`<div class="fb ${A.ok?'r':'w'}" role="status"><b>${A.ok?'Đúng':'Chưa đúng'}</b><br><span lang="en">${shown}</span>${L.mode==='pick'?` <span class="mut">${esc(i.ipa)}</span>`:`<br>${esc(i.ex?i.exv:i.vi)}`}${A.txt!==undefined&&!A.ok?`<br><span class="mut">Bạn gõ: ${esc(A.txt||'(để trống)')}</span>`:''}</div><button class="pri" data-a="lnext">${L.i+1<L.total?'Câu tiếp':'Xem kết quả'}</button>`:''}`};
+function answer(a){if(L.ans)return;const i=L.q[L.i];L.ans=a;count('l');if(a.ok)L.ok++;else if(S.cards[i.id])S.cards[i.id].due=today();save();render();const n=$('[data-a=lnext]');if(n)n.focus()}
+
+/* ---------- Hoi thoai ---------- */
+VIEWS.talk=()=>{if(!D){const ts=TOPICS.filter(t=>t.dlg),n=Object.values(S.days).reduce((a,d)=>a+d.t,0)%ts.length,k=ts[(n%2?6:0)+Math.floor(n/2)]||ts[0];
+    const row=t=>`<tr><td><b>${esc(t.dlg.title)}</b><br><span class="mut small">${esc(t.name)}</span></td><td><span class="row" style="justify-content:flex-end">${['A','B'].map(r=>`<button data-a="dstart" data-v="${t.id}" data-r="${r}">Vai ${esc(t.dlg[r])}</button>`).join('')}</span></td></tr>`;
+    return`<h1>Hội thoại</h1><p class="mut">Chọn vai của bạn. Máy đọc vai còn lại, đến lượt thì bạn nói. Bản thu âm chỉ nằm trên máy và mất khi rời hội thoại.</p><h2>Gợi ý lần này</h2><table>${row(k)}</table><h2>Tất cả</h2><table>${ts.map(row).join('')}</table>`}
+  const g=D.t.dlg,cur=g.lines[D.i],mine=cur&&cur.r===D.r,rc=rec&&rec.state==='recording';
+  const ln=(l,k)=>{const me=l.r===D.r,c=k===D.i,hide=me&&c&&D.hide&&!D.show;return`<div class="line${me?' me':''}${c?' cur':''}"><div class="who">${esc(g[l.r])}${me?' (bạn)':''}</div>${hide?'<i class="mut">Tự nói câu này bằng tiếng Anh</i>':`<span lang="en">${esc(l.en)}</span>`}<br><span class="mut small">${esc(l.vi)}</span>${!c||!cur?`<div class="row" style="margin-top:8px"><button data-a="say" data-t="${esc(l.en)}">Nghe mẫu</button>${D.rec[k]?`<button data-a="mine" data-v="${k}">Nghe giọng mình</button>`:''}</div>`:''}</div>`};
+  return`<div class="row sp"><h1>${esc(g.title)}</h1><button data-a="go" data-v="talk">Chọn hội thoại khác</button></div>
+  <p><label><input type="checkbox" data-c="hide"${D.hide?' checked':''}> Ẩn câu tiếng Anh của tôi (khó hơn)</label></p>
+  ${g.lines.slice(0,D.i+1).map(ln).join('')}${note?`<div class="warn" role="alert">${esc(note)}</div>`:''}
+  <div id="ctl" style="margin-top:18px">${!cur?`<p><b>Xong hội thoại.</b> Nghe lại giọng mình và so với câu mẫu ở trên.</p>${endBtns(`<button data-a="dstart" data-v="${D.t.id}" data-r="${D.r==='A'?'B':'A'}">Đổi vai, nói lại</button>`)}`
+   :mine?`<div class="row">${rc?'<button class="rec" data-a="rstop">Dừng thu</button>':`<button data-a="rstart">${D.rec[D.i]?'Thu lại':'Thu âm'}</button>`}${D.rec[D.i]&&!rc?`<button data-a="mine" data-v="${D.i}">Nghe giọng mình</button>`:''}<button data-a="say" data-t="${esc(cur.en)}" ${rc?'disabled':''}>Nghe mẫu</button>${D.hide&&!D.show?'<button data-a="dshow">Hiện câu</button>':''}<button class="pri" data-a="dnext" ${rc?'disabled':''}>Câu tiếp</button></div>`
+   :'<p class="mut">Đang nghe…</p>'}</div>`};
+function startTalk(id,r){if(D){D.tok++;stopRec();Object.values(D.rec).forEach(u=>URL.revokeObjectURL(u))}note='';D={t:TOPICS.find(t=>t.id===id),r,i:0,rec:{},hide:false,show:false,tok:0};step()}
+async function step(){const d=D,k=d.tok;render();const c=$('#ctl');if(c)c.scrollIntoView({block:'nearest'});const l=d.t.dlg.lines[d.i];
+  if(!l){count('t');save();render();return}if(l.r===d.r)return;
+  const ok=await speak(l.en);if(!ok)await new Promise(r=>setTimeout(r,1500));else await new Promise(r=>setTimeout(r,350));if(D!==d||d.tok!==k)return;d.i++;d.show=false;step()}
+
+/* ---------- Shadowing voi YouTube ---------- */
+let V=null,VF=false,ytP=null; // V: video dang mo, VF: dang hien form them
+const tsec=s=>s.replace(',','.').split(':').reduce((a,x)=>a*60+parseFloat(x),0);
+const nW=s=>s.split(/\s+/).filter(Boolean).length;
+function ytId(u){const m=u.trim().match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})(?![\w-])/)||u.trim().match(/^([\w-]{11})$/);return m?m[1]:null}
+// YouTube co the kem nhan doc "3 giay" sau moc 0:03; chi bo khi nhan dung bang moc
+function dropLabel(l,t){const m=l.match(/^\s*(?:\d+\s*(?:hours?|minutes?|seconds?|giờ|phút|giây)[\s,]*)+/i);if(!m)return l;let v=0;
+  for(const x of m[0].matchAll(/(\d+)\s*(h|m|s|giờ|phút|giây)/gi)){const k=x[2].toLowerCase();v+=x[1]*(k==='h'||k==='giờ'?3600:k==='m'||k==='phút'?60:1)}return v===t?l.slice(m[0].length):l}
+const LABEL='(?:hours?|minutes?|seconds?|giờ|phút|giây)';
+function parseCues(txt){const timed=/-->/.test(txt),cues=[];let c=null,last='',blank=true,brk=false;
+  if(!timed)txt=txt.replace(new RegExp('(?:\\d{1,2}:)?\\d{1,2}:\\d{2}(?=\\d+\\s*'+LABEL+')','g'),'\n$&'); // phong khi chep ra bi dinh lien mot dong
+  for(let l of txt.split(/\r?\n/)){l=l.replace(/<[^>]*>/g,'').replace(/[\u200b\ufeff]/g,'').trim();if(!l){blank=true;continue}
+    if(timed){const m=l.match(/((?:\d+:)?\d+:\d+[.,]\d+)\s*-->\s*((?:\d+:)?\d+:\d+[.,]\d+)/);
+      if(m){c={s:tsec(m[1]),e:tsec(m[2]),t:''};cues.push(c)}else if(c&&l!==last&&!(blank&&/^\d+$/.test(l))){c.t+=' '+l;last=l}}
+    else{const m=l.match(/^((?:\d{1,2}:)?\d{1,2}:\d{2})/);if(m&&(!c||tsec(m[1])>=c.s)){c={s:tsec(m[1]),t:'',brk};brk=false;cues.push(c);l=l.slice(m[0].length)}
+      if(/^(Chapter|Chương|Phân cảnh) \d+\s*:/i.test(l))brk=true;else if(c)c.t+=' '+(c.t.trim()?l:dropLabel(l,c.s))}
+    blank=false}
+  const o=cues.map(x=>({...x,t:x.t.replace(/\[[^\]]*\]|♪|>>/g,' ').replace(/(^|\s)[A-Z][A-Z.'-]+(?: [A-Z][A-Z.'-]+){0,2}:(?=\s)/g,' ').replace(/\s+/g,' ').trim()}));
+  o.forEach((x,k)=>{const cap=x.s+Math.max(3,nW(x.t)*.8+1.5);if(x.e===undefined)x.e=Math.min(cap,k+1<o.length?o[k+1].s:cap);x.e=Math.max(x.e,x.s+.3)});
+  return{timed,cues:o.filter(x=>x.t)}}
+/* Tach cau: cat o dau cham cau, giu nguyen cau den 30 tu. Cau dai hon, hoac phu de tu dong khong co dau cau, thi chia thanh cum
+   khoang 7-14 tu, uu tien cat truoc tu mo y moi (and, but, so...) va tranh cat sau tu con dang do (the, to, of...). */
+const END=/[.?!…]["'”’)]*$/,wset=s=>new Set(s.split(' '));
+const OPEN=wset("and but so because well now okay ok then also if when while although or unless whereas however let's");
+const SUBJ=wset("i i'm i'll i've you you're you'll we we're we'll we've they they're he she it's or that's there there's this these those what which who how why where");
+const HANG=wset("well now then okay also a an the to of in on at by for from with into about as than and but or so because if when while that which who whose what how why where is are was were am be been being do does did don't doesn't didn't have has had can could will would should may might must can't won't i you we they he she it i'm you're we're they're it's that's there's let's my your his her its our their this these those very really more most some any no not all just going gonna want wants need needs");
+const bare=w=>w.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z']/g,'');
+function cutCost(a,b){const x=bare(a),y=bare(b);let c=OPEN.has(y)?0:SUBJ.has(y)?4:9;if(/[.?!…,;:]["'”’)]*$/.test(a))c-=6;else if(HANG.has(x))c+=16;return c}
+function chop(W,hi,max){const n=W.length,best=Array(n+1).fill(Infinity),from=Array(n+1).fill(0);best[0]=0;
+  for(let j=1;j<=n;j++)for(let i=Math.max(0,j-max);i<j;i++){const k=j-i,c=best[i]+(k<7?(7-k)**2:k>hi?(k-hi)**2*.7:0)+(j<n?cutCost(W[j-1].w,W[j].w):0);if(c<best[j]){best[j]=c;from[j]=i}}
+  const r=[];for(let j=n;j>0;j=from[j])r.unshift(W.slice(from[j],j));return r}
+function toSegs({timed,cues}){const pad=timed?.2:.6,out=[];let cur=[],end=0; // moc chep tu YouTube bi lam tron xuong giay
+  const punct=cues.filter(c=>/[.?!…]/.test(c.t)).length>cues.length*.15; // co dau cau thi khoang lang ngan giua cau khong phai cho ngat
+  const push=()=>{const n=cur.length;if(n)out.push(...(END.test(cur[n-1].w)?(n>30?chop(cur,20,30):[cur]):(n>16?chop(cur,14,22):[cur])));cur=[]};
+  for(const c of cues){if(c.brk||c.s-end>(punct&&cur.length&&!END.test(cur[cur.length-1].w)?6:2))push();let p=0;
+    for(const w of c.t.split(' ')){const at=q=>c.s+(c.e-c.s)*Math.min(1,q/c.t.length);cur.push({w,a:at(p),b:at(p+=w.length+1)});
+      if(END.test(w)&&!/^(Mr|Mrs|Ms|Dr|St|vs|[A-Z]{1,2})\.$/.test(w)&&cur.length>2)push()}
+    end=c.e}
+  push();return out.map(g=>[+Math.max(0,g[0].a-.15).toFixed(2),+(g[g.length-1].b+pad).toFixed(2),g.map(x=>x.w).join(' ')])}
+function loadYT(){if(!ytP)ytP=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytP=null;s.remove();no()};document.head.append(s)});return ytP}
+function closeVid(){if(!V)return;const d=V;V=null;clearInterval(d.timer);Object.values(d.rec).forEach(u=>URL.revokeObjectURL(u));try{d.p&&d.p.destroy()}catch(e){}}
+async function openVid(id){const v=S.vids.find(x=>x.id===id);if(!v)return;hush();closeVid();note='';VF=false;const d=V={v,i:Math.min(v.at||0,v.segs.length-1),rec:{},mode:'stop',rate:1,hide:false,both:false,ready:false,on:false,armed:false,t0:0,ver:0,drawn:null,hist:[],edit:false};render();window.scrollTo(0,0);
+  const fail=m=>{if(V===d){note=m;drawShadow()}};
+  try{await loadYT()}catch(e){return fail('Không tải được YouTube. Hãy kiểm tra mạng rồi mở lại video.')}
+  if(V!==d)return;
+  d.p=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:v.id,width:'100%',height:'100%',playerVars:{rel:0,playsinline:1,disablekb:1,origin:location.origin,start:Math.floor(v.segs[d.i][0])},events:{
+    onReady(){if(V!==d)return;d.ready=true;if(!v.title){v.title=(d.p.getVideoData()||{}).title||'';save()}d.timer=setInterval(tick,50);drawShadow()},
+    onStateChange(e){if(Date.now()-d.t0<800)return; // tin hieu tre cua lenh truoc, vua bam phat lai xong
+      if(V===d&&e.data===1&&!d.on){if(rec){d.p.pauseVideo();return}d.i=segAt(d.p.getCurrentTime());d.on=d.armed=true;drawShadow()}
+      else if(V===d&&(e.data===2||e.data===0)&&d.on&&d.armed){d.on=false;drawShadow()}},
+    onError(e){fail([101,150].includes(e.data)?'Chủ video không cho phát ngoài YouTube. Hãy chọn video khác.':e.data===100?'Video không tồn tại hoặc đang ở chế độ riêng tư.':`YouTube báo lỗi ${e.data}. Hãy thử video khác.`)}}})}
+function segAt(t){const g=V.v.segs;let k=0;while(k+1<g.length&&g[k+1][0]<=t+.3)k++;return k}
+function setI(k){V.i=k;V.v.at=k;count('s');save()}
+function playSeg(){if(!V||!V.ready)return;hush();if(player)player.pause();V.armed=false;V.on=true;V.t0=Date.now();V.p.setPlaybackRate(V.rate);V.p.seekTo(V.v.segs[V.i][0],true);V.p.playVideo();drawShadow()}
+function pauseV(){V.on=false;if(V.ready)V.p.pauseVideo()}
+function tick(){if(!V||!V.on)return;const t=V.p.getCurrentTime(),[s,e]=V.v.segs[V.i],both=rec&&V.both;
+  if(!V.armed){if(t>=s-1&&t<e)V.armed=true;return}
+  if(!both&&(t<s-1.5||t>e+1.5||(V.mode==='cont'&&t>=e))){const k=segAt(t);if(k!==V.i){setI(k);drawShadow()}else if(V.mode!=='cont'&&t>e){pauseV();drawShadow()}return}
+  if(t<e)return;if(both){pauseV();setTimeout(stopRec,500);drawShadow()}else if(V.mode==='loop')playSeg();else if(V.mode==='stop'){pauseV();drawShadow()}}
+function moveSeg(k){if(!V||k<0||k>=V.v.segs.length)return;stopRec();note='';setI(k);V.ready?playSeg():drawShadow()}
+function recSeg(){if(rec){stopRec();return}const d=V,k=d.i;note='';pauseV();hush();if(player)player.pause();
+  startRec((u,err)=>{if(err)note=err;else{if(d.rec[k])URL.revokeObjectURL(d.rec[k]);d.rec[k]=u}render()},()=>V===d,()=>{if(d.both)playSeg()})}
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+VIEWS.shadow=()=>{if(!LOCAL)return'<h1>Shadowing</h1><p>Phần này chỉ chạy khi mở app bằng link web.</p>';
+  if(V)return`<div class="row sp"><h1 id="vt"></h1><button data-a="go" data-v="shadow">Danh sách video</button></div>
+   <div class="sh"><div><div class="yt"><div id="yt"></div></div><div class="row small" style="margin:12px 0"><label>Hết câu: <select data-c="vmode"><option value="stop">Dừng lại</option><option value="loop">Lặp lại câu</option><option value="cont">Phát tiếp</option></select></label><label>Tốc độ: <select data-c="vrate"><option value="0.5">0,5</option><option value="0.75">0,75</option><option value="1" selected>1</option></select></label></div>
+   <div class="row small"><label><input type="checkbox" data-c="vhide"> Ẩn chữ</label><label><input type="checkbox" data-c="vvi"${S.set.vi?' checked':''}> Hiện tiếng Việt</label><label><input type="checkbox" data-c="vboth"> Thu âm cùng lúc với video (nên đeo tai nghe)</label></div><div id="trs" class="small mut" role="status" style="margin-top:8px"></div></div>
+   <div><div id="now"></div></div></div><div class="row sp" style="margin:24px 0 10px"><h2 style="margin:0">Các câu trong video</h2><button class="small" data-a="vresplit">Tự tách lại cả video</button></div><div id="segs" class="segs"></div>`;
+  return`<div class="row sp"><h1>Shadowing</h1>${VF?'':'<button class="pri" data-a="vadd">Thêm video</button>'}</div><p class="mut">Nghe từng câu trong video YouTube rồi nói theo.</p>${note?`<div class="warn" role="alert">${esc(note)}</div>`:''}
+  ${VF?`<form class="panel" data-f="vid"><label class="fld">Link YouTube<input type="text" name="url" required placeholder="https://www.youtube.com/watch?v=..." autocomplete="off"></label>
+   <p style="margin:16px 0 6px"><b>Lời thoại tiếng Anh</b></p><ol class="small" style="margin:0 0 10px;padding-left:22px"><li>Mở video trên YouTube, bấm "...thêm" ở phần mô tả.</li><li>Bấm "Hiện bản chép lời" (Show transcript), chọn tiếng Anh.</li><li>Bôi đen từ mốc giờ đầu đến cuối, Ctrl+C, rồi dán vào đây.</li></ol>
+   <textarea name="txt" rows="8" style="width:100%" aria-label="Lời thoại có mốc giờ" placeholder="0:00&#10;Hello everyone...&#10;0:03&#10;Today we..."></textarea>
+   <p class="small" style="margin-top:8px"><label>Hoặc chọn file phụ đề .srt, .vtt: <input type="file" name="file" accept=".srt,.vtt,.txt"></label></p><div class="row"><button class="pri">Tách câu và mở video</button><button type="button" data-a="vcancel">Hủy</button></div></form>`:''}
+  ${S.vids.length?`<table>${S.vids.map(v=>`<tr><td><b>${esc(v.title||'Video '+v.id)}</b><br><span class="mut small">Đang ở câu ${(v.at||0)+1}/${v.segs.length}</span></td><td><button data-a="vopen" data-v="${v.id}">Luyện</button> <button data-a="vdel" data-v="${v.id}">Xóa</button></td></tr>`).join('')}</table>`:VF?'':'<p>Chưa có video nào. Bấm "Thêm video" để bắt đầu.</p>'}`};
+function drawShadow(){if(!V||!$('#now'))return;const g=V.v.segs,s=g[V.i],r=rec&&rec.state==='recording',hid=V.hide?'<i class="mut">Đang ẩn chữ</i>':esc(s[2]);
+  $('#vt').textContent=V.v.title||'Shadowing';
+  $('#now').innerHTML=`<div class="panel"><div class="mut small">Câu ${V.i+1}/${g.length}${V.on?', đang phát':''}</div><div class="mean" lang="en" style="margin:8px 0 4px">${hid}</div><div class="vi mut" style="margin-bottom:14px">${S.set.vi?esc(s[3]||'…'):''}</div>
+   <div class="row"><button data-a="vprev" ${V.i?'':'disabled'}>← Câu trước</button><button data-a="vnext" ${V.i+1<g.length?'':'disabled'}>Câu sau →</button><button data-a="vplay" class="pri" ${V.ready?'':'disabled'}>↑ Nghe câu này</button><button data-a="vrec" class="${r?'rec':''}">↓ ${r?'Dừng thu':V.rec[V.i]?'Thu lại':'Thu âm'}</button>${V.rec[V.i]&&!r?'<button data-a="vmine">Nghe giọng mình (M)</button>':''}</div>
+   <p class="mut small keys" style="margin:14px 0 0">Phím: ← → đổi câu, ↑ nghe lại, ↓ thu âm hoặc dừng, Space tạm dừng.</p>
+   ${V.edit?`<div class="row small" style="margin-top:12px"><span>Đầu câu ${s[0].toFixed(1)}s</span><button data-a="vadj" data-k="0" data-d="-.3">Sớm hơn</button><button data-a="vadj" data-k="0" data-d=".3">Muộn hơn</button></div><div class="row small" style="margin-top:8px"><span>Cuối câu ${s[1].toFixed(1)}s</span><button data-a="vadj" data-k="1" data-d="-.3">Sớm hơn</button><button data-a="vadj" data-k="1" data-d=".3">Muộn hơn</button></div>`:'<button class="small" data-a="vedit" style="margin-top:12px">Câu bị cắt lệch? Chỉnh lại</button>'}</div>
+   ${note?`<div class="warn" role="alert" style="margin-top:12px">${esc(note)}</div>`:''}${saveErr?'<div class="warn">Trình duyệt không cho lưu tiến độ.</div>':''}`;
+  drawList()}
+function segRow(k){const x=V.v.segs[k],on=k===V.i,n=V.v.segs.length;
+  if(on&&V.edit)return`<div class="sg on"><div class="ed"><textarea id="vtxt" data-c="vtxt" rows="2" lang="en" spellcheck="false" aria-label="Lời thoại của câu">${esc(x[2])}</textarea>${S.set.vi?`<input type="text" id="vvi" aria-label="Nghĩa tiếng Việt" placeholder="Nghĩa tiếng Việt" value="${esc(x[3]||'')}" style="margin-top:6px">`:''}
+   <p class="mut small">Sửa chữ trực tiếp. Để ngắt câu, bấm vào đúng chỗ cần ngắt rồi nhấn Enter.</p><div class="row small"><button data-a="vsplit">Tách tại con trỏ</button><button data-a="vjoinp" ${k?'':'disabled'}>Gộp với câu trước</button><button data-a="vjoin" ${k+1<n?'':'disabled'}>Gộp với câu sau</button><button data-a="vundo" ${V.hist.length?'':'disabled'}>Hoàn tác</button><button data-a="vdone" class="pri">Xong</button></div></div></div>`;
+  return`<div class="sg${on?' on':''}"${on?' aria-current="true"':''}><button data-a="vgo" data-v="${k}"><span class="mut small">${clock(x[0])}</span><span><span lang="en">${V.hide?'•••':esc(x[2])}</span>${S.set.vi?`<span class="vi mut small">${esc(x[3]||'…')}</span>`:''}</span></button>${on?'<button data-a="vedit" class="sgx small">Sửa</button>':''}</div>`}
+// Chi ve lai dong thay doi: video dai co hang nghin cau, va khong duoc lam mat o chu dang go
+function drawList(){setTimeout(runTr);const b=$('#segs'),d=V.drawn,now={ver:V.ver,hide:V.hide,i:V.i,edit:V.edit,vi:S.set.vi};
+  if(!d||d.ver!==now.ver||d.hide!==now.hide||d.vi!==now.vi)b.innerHTML=V.v.segs.map((x,k)=>segRow(k)).join('');
+  else if(d.i!==now.i||d.edit!==now.edit)for(const k of new Set([d.i,now.i]))if(b.children[k])b.children[k].outerHTML=segRow(k);
+  if(d&&d.ver===now.ver&&d.i===now.i&&d.edit===now.edit&&d.vi===now.vi)return void(V.drawn=now);
+  V.drawn=now;const c=b.children[V.i];if(c)b.scrollTop=c.offsetTop-b.clientHeight/2+c.offsetHeight/2}
+/* Dich Anh - Viet bang bo dich co san trong Chrome (Translator API), chay tren may, khong gui loi thoai ra ngoai.
+   Chi dich cau dang hoc, vai cau ke tiep va cac dong dang nhin thay; ket qua duoc luu lai. */
+let tr=null,trBusy=false;
+function trMsg(m){const e=$('#trs');if(e)e.textContent=m}
+function showVi(k){const x=V.v.segs[k],t=x[3]||'…',r=$('#segs').children[k],a=r&&r.querySelector('.vi');if(a)a.textContent=t;
+  if(k===V.i){const n=$('#now .vi'),f=$('#vvi');if(n)n.textContent=S.set.vi?t:'';if(f&&f!==document.activeElement)f.value=x[3]||''}}
+function nextTr(){const g=V.v.segs,b=$('#segs'),c=b.children;for(let k=V.i;k<Math.min(g.length,V.i+6);k++)if(!g[k][3])return k;
+  let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m].offsetTop+c[m].offsetHeight<b.scrollTop)lo=m+1;else hi=m}
+  for(let k=lo;k<c.length&&c[k].offsetTop<b.scrollTop+b.clientHeight;k++)if(!g[k][3])return k;return-1}
+async function getTr(){if(tr)return tr;const o={sourceLanguage:'en',targetLanguage:'vi'};if(!('Translator'in self)||await Translator.availability(o)==='unavailable')throw Error('khong-co');
+  trMsg('Đang chuẩn bị bộ dịch…');return tr=await Translator.create({...o,monitor(m){m.addEventListener('downloadprogress',e=>trMsg(`Đang tải bộ dịch về máy (chỉ lần đầu): ${Math.round(e.loaded*100)}%`))}})}
+async function runTr(){if(!V||!S.set.vi||trBusy||!$('#segs')||nextTr()<0)return;trBusy=true;const d=V;let n=0;
+  try{const t=await getTr();trMsg('');while(V===d&&S.set.vi){const k=nextTr();if(k<0)break;const s=d.v.segs[k],en=s[2],out=(await t.translate(en)).trim();
+      if(s[2]!==en||s[3])continue;s[3]=out||'(không dịch được)';s[4]=0;const at=d.v.segs.indexOf(s);if(V===d&&at>=0)showVi(at);if(++n%20===0)save()}}
+  catch(e){trMsg(e.message==='khong-co'?'Trình duyệt này chưa có bộ dịch sẵn. Hãy cập nhật Chrome, hoặc bấm Sửa để tự gõ nghĩa.':e.name==='NotAllowedError'?'Hãy bỏ chọn rồi chọn lại "Hiện tiếng Việt" để tải bộ dịch.':'Chưa dịch được. Hãy kiểm tra mạng (lần đầu cần tải bộ dịch) rồi chọn lại "Hiện tiếng Việt".')}
+  finally{trBusy=false;if(n)save();if(V&&V!==d)runTr()}}
+let trT=0;const trSoon=ms=>{clearTimeout(trT);trT=setTimeout(runTr,ms)};
+document.addEventListener('scroll',e=>{if(e.target.id==='segs')trSoon(200)},true);
+
+/* Sua cau: moi thay doi cau truc deu luu ban cu vao V.hist de hoan tac */
+function changeSegs(segs,i,caret){V.hist.push([V.v.segs.map(s=>s.slice()),V.i]);if(V.hist.length>20)V.hist.shift();applySegs(segs,i,caret)}
+function applySegs(segs,i,caret){stopRec();if(V.on)pauseV();dropRecs();note='';V.v.segs=segs;V.i=V.v.at=i;V.ver++;save();drawShadow();if(caret!==undefined)caretAt(caret)}
+function caretAt(p){const t=$('#vtxt');if(t){t.focus({preventScroll:true});t.setSelectionRange(p,p)}}
+function joinSeg(k){const g=V.v.segs.slice(),a=g[k],b=g[k+1];if(!a||!b)return;g.splice(k,2,[a[0],Math.max(a[1],b[1]),a[2]+' '+b[2]]);changeSegs(g,k,a[2].length+1)}
+function splitSeg(){const t=$('#vtxt');if(!t)return;const v=t.value,p=t.selectionStart,a=v.slice(0,p).trim(),b=v.slice(p).trim();
+  if(!a||!b){note='Hãy bấm vào giữa câu, đúng chỗ cần ngắt, rồi tách.';drawShadow();return}
+  const g=V.v.segs.slice(),s=g[V.i],m=s[0]+(s[1]-s[0])*a.length/(a.length+b.length+1);g.splice(V.i,1,[s[0],+Math.min(s[1],m+.2).toFixed(2),a],[+Math.max(s[0],m-.1).toFixed(2),s[1],b]);changeSegs(g,V.i+1,0)}
+function resplit(){const g=V.v.segs,lap=g.filter((s,k)=>g[k+1]&&s[1]>g[k+1][0]).length>g.length/2,pad=lap?.6:.2;
+  const cues=g.map((s,k)=>{const a=s[0]+.15;return{s:a,e:Math.max(a+.3,Math.min(s[1]-pad,g[k+1]?g[k+1][0]+.15:1e9)),t:s[2].trim()}}).filter(c=>c.t);
+  const at=g[V.i][0]+.2,n=toSegs({timed:!lap,cues});let i=0;while(i+1<n.length&&n[i+1][0]<=at)i++;changeSegs(n,i);note=`Đã tách lại: ${g.length} câu thành ${n.length} câu. Muốn quay lại như cũ: bấm Sửa rồi Hoàn tác.`;drawShadow()}
+function dropRecs(){Object.values(V.rec).forEach(u=>URL.revokeObjectURL(u));V.rec={}} // so cau thay doi thi ban thu khong con khop
+async function addVid(f){const id=ytId(f.elements.url.value),file=f.elements.file.files[0],txt=file?await file.text():f.elements.txt.value;const bad=m=>{const e=f.querySelector('.err')||f.appendChild(Object.assign(document.createElement('div'),{className:'warn err'}));e.setAttribute('role','alert');e.style.marginTop='12px';e.textContent=m};
+  if(!id)return bad('Link YouTube chưa đúng.');const segs=toSegs(parseCues(txt));if(!segs.length)return bad('Chưa thấy lời thoại có mốc giờ (ví dụ 0:03). Hãy chép lại cả mốc giờ và lời thoại.');
+  const old=S.vids.find(v=>v.id===id);if(old&&!confirm('Video này đã có. Thay lời thoại cũ bằng lời thoại mới?'))return;
+  S.vids=S.vids.filter(v=>v!==old);S.vids.unshift({id,title:old?old.title:'',segs,at:0});save();openVid(id)}
+// Bam vao video xong thi tra ban phim ve cho app, de phim mui ten van chay
+window.addEventListener('blur',()=>{if(V)setTimeout(()=>{const a=document.activeElement;if(V&&a&&a.tagName==='IFRAME'){a.blur();window.focus()}},150)});
+
+/* ---------- Danh sach tu ---------- */
+function status(i){const c=S.cards[i.id];return!c?'Chưa học':c.b>=KNOWN?'Đã thuộc':'Đang học'}
+function wordTable(a){return`<table>${a.map(i=>`<tr><td><b lang="en">${esc(i.en)}</b> <span class="mut">${esc(i.ipa)}</span><br>${esc(i.vi)}${i.ex?`<br><span class="mut small" lang="en">${esc(i.ex)}</span>`:''}</td><td><span class="mut small">${status(i)}</span> <button data-a="say" data-t="${esc(i.en)}" aria-label="Nghe ${esc(i.en)}">Nghe</button>${i.t==='mine'&&view==='words'?` <button data-a="edit" data-v="${esc(i.id)}">Sửa</button> <button data-a="del" data-v="${esc(i.id)}">Xóa</button>`:''}</td></tr>`).join('')}</table>`}
+function wordRows(){const q=W.q.trim().toLowerCase(),a=all().filter(i=>inTopic(i,W.t)&&(!q||(i.en+' '+i.vi+' '+i.ex).toLowerCase().includes(q)));return`<p class="mut small">${a.length} từ</p>`+(a.length?wordTable(a):`<p>${W.t==='mine'&&!q?'Bạn chưa thêm từ nào.':'Không tìm thấy từ phù hợp.'}</p>`)}
+VIEWS.words=()=>{const e=S.mine.find(m=>m.id===W.edit)||{},f=(n,l,r)=>`<label>${l}<input type="text" name="${n}" value="${esc(e[n]||'')}" ${r?'required':''}></label>`;
+  return`<div class="row sp"><h1>Danh sách từ</h1>${W.form?'':'<button class="pri" data-a="add">Thêm từ mới</button>'}</div>
+  ${W.form?`<form class="panel" data-f="word" style="margin:14px 0"><div class="form">${f('en','Tiếng Anh',1)}${f('vi','Nghĩa tiếng Việt',1)}${f('ipa','Phiên âm (không bắt buộc)')}${f('ex','Câu ví dụ (không bắt buộc)')}${f('exv','Nghĩa câu ví dụ (không bắt buộc)')}</div><div class="row" style="margin-top:14px"><button class="pri">Lưu từ</button><button type="button" data-a="cancel">Hủy</button></div></form>`:''}
+  ${note?`<div class="fb r" role="status">${esc(note)}</div>`:''}
+  <div class="row" style="margin:14px 0"><input type="search" data-c="q" placeholder="Tìm tiếng Anh hoặc tiếng Việt" aria-label="Tìm từ" value="${esc(W.q)}" style="flex:1;min-width:200px"><select data-c="wt" aria-label="Chủ đề">${topicOpts(W.t)}</select></div><div id="rows">${wordRows()}</div>`};
+
+/* ---------- Cai dat ---------- */
+VIEWS.set=()=>{const v=voice();return`<h1>Cài đặt</h1>${note?`<div class="fb r" role="status">${esc(note)}</div>`:''}
+  <h2>Giọng đọc</h2><p><label>Giọng: <select data-c="voice">${voices.length?voices.map(x=>`<option value="${esc(x.voiceURI)}"${v&&x.voiceURI===v.voiceURI?' selected':''}>${esc(x.name)}${x.localService?'':' (cần mạng)'}</option>`).join(''):'<option>Không có giọng tiếng Anh</option>'}</select></label></p>
+  <p class="mut small">Giọng "cần mạng" thường tự nhiên hơn, nhưng câu được đọc sẽ gửi tới Google hoặc Microsoft.</p>
+  <p><label>Tốc độ: <select data-c="rate">${[[.6,'Rất chậm'],[.75,'Chậm'],[.9,'Vừa'],[1,'Bình thường'],[1.15,'Nhanh']].map(r=>`<option value="${r[0]}"${r[0]===S.set.rate?' selected':''}>${r[1]}</option>`).join('')}</select></label> <button data-a="say" data-t="Hello, this is how I sound.">Nghe thử</button></p>
+  <h2>Thẻ từ</h2><p><label>Số từ mới mỗi ngày: <input type="number" min="1" max="50" data-c="npd" value="${S.set.newPerDay}" style="width:90px"></label></p>
+  <p><label>Mặt trước của thẻ: <select data-c="front"><option value="en">Tiếng Anh (dễ hơn)</option><option value="vi"${S.set.front==='vi'?' selected':''}>Tiếng Việt (luyện nói)</option></select></label></p>
+  <h2>Sao lưu</h2><p>Tiến độ nằm trong trình duyệt này. Xóa dữ liệu duyệt web hoặc đổi trình duyệt sẽ mất, nên hãy sao lưu mỗi tuần.</p>
+  <div class="row"><button data-a="export">Lưu tiến độ ra file</button><button data-a="import">Khôi phục từ file</button><input type="file" id="imp" accept=".json" data-c="imp" hidden></div>`};
+function exportFile(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.href=u;a.download='hoc_tieng_anh_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);note='Đã tạo file sao lưu trong thư mục tải xuống.';render()}
+async function importFile(f){if(!f)return;let n=null;try{n=clean(JSON.parse(await f.text()))}catch(e){}
+  if(!n){alert('File này không phải bản sao lưu của app.');render();return}
+  if(confirm(`File có ${Object.keys(n.cards).length} từ đã học và ${n.mine.length} từ tự thêm. Thay toàn bộ tiến độ hiện tại?`)){S=n;save();note='Đã khôi phục tiến độ.'}render()}
+
+/* ---------- Su kien ---------- */
+const ACT={go:b=>go(b.dataset.v),say:b=>speak(b.dataset.t),flip(){if(F&&F.q[0]&&!F.open){F.open=true;render();if(S.set.front==='vi')autoSay()}},rate:b=>rate(+b.dataset.v),more(){startFlash(true);render()},
+  lstart:b=>startListen(b.dataset.v),lsay:()=>speak(sayL()),lslow:()=>speak(sayL(),.65),pick(b){const k=+b.dataset.v;answer({k,ok:L.opts[k].id===L.q[L.i].id})},
+  lnext(){L.i++;prepL();render();const t=$('#ty');if(t)t.focus()},
+  dstart:b=>startTalk(b.dataset.v,b.dataset.r),dnext(){D.i++;D.show=false;note='';hush();step()},dshow(){D.show=true;render()},
+  rstart(){hush();if(player)player.pause();const d=D,k=D.i,t=D.tok;note='';startRec((u,err)=>{if(err)note=err;else{if(d.rec[k])URL.revokeObjectURL(d.rec[k]);d.rec[k]=u}render()},()=>D===d&&d.tok===t&&d.i===k)},rstop:stopRec,mine:b=>play(D.rec[b.dataset.v]),
+  add(){W.form=true;W.edit=null;note='';render();$('[name=en]').focus()},cancel(){W.form=false;W.edit=null;render()},edit(b){W.form=true;W.edit=b.dataset.v;note='';render();$('[name=en]').focus();window.scrollTo(0,0)},
+  del(b){const m=S.mine.find(x=>x.id===b.dataset.v);if(m&&confirm(`Xóa "${m.en}"?`)){S.mine=S.mine.filter(x=>x!==m);delete S.cards[m.id];save();if(W.edit===m.id){W.edit=null;W.form=false}note='Đã xóa từ.';render()}},
+  vadd(){VF=true;note='';render();$('[name=url]').focus()},vcancel(){VF=false;render()},vopen:b=>openVid(b.dataset.v),
+  vdel(b){const v=S.vids.find(x=>x.id===b.dataset.v);if(v&&confirm(`Xóa "${v.title||v.id}" khỏi danh sách?`)){S.vids=S.vids.filter(x=>x!==v);save();render()}},
+  vprev:()=>moveSeg(V.i-1),vnext:()=>moveSeg(V.i+1),vgo:b=>moveSeg(+b.dataset.v),vplay(){if(rec)stopRec();playSeg()},vrec:recSeg,vmine(){if(V.rec[V.i]&&!rec){pauseV();play(V.rec[V.i])}},vedit(){V.edit=true;note='';drawShadow();caretAt(V.v.segs[V.i][2].length)},
+  vadj(b){const s=V.v.segs[V.i],k=+b.dataset.k,n=+Math.max(0,s[k]+ +b.dataset.d).toFixed(2);if(k?n-s[0]<.4:s[1]-n<.4)return;s[k]=n;save();playSeg()},
+  vjoin:()=>joinSeg(V.i),vjoinp:()=>joinSeg(V.i-1),vsplit:splitSeg,vdone(){V.edit=false;note='';drawShadow()},
+  vundo(){const h=V.hist.pop();if(h)applySegs(h[0],h[1],0)},
+  vresplit(){if(confirm('App sẽ tự ngắt lại toàn bộ câu theo dấu chấm. Chữ và thời gian bạn đã sửa vẫn được giữ, nhưng những chỗ bạn tự gộp hoặc tách có thể thay đổi và nghĩa tiếng Việt sẽ được dịch lại. Tiếp tục?'))resplit()},
+  export:exportFile,import:()=>$('#imp').click()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.dataset.f==='type'){const i=L.q[L.i],a=words(i.ex||i.en),txt=$('#ty').value.trim(),b=words(txt),d=diff(a,b);answer({ok:a.join(' ')===b.join(' '),d,txt})}
+  if(f.dataset.f==='vid')addVid(f);
+  if(f.dataset.f==='word'){const o={};for(const k of['en','vi','ipa','ex','exv'])o[k]=f.elements[k].value.trim();if(!o.en||!o.vi)return;
+    const m=S.mine.find(x=>x.id===W.edit);if(m)Object.assign(m,o);else S.mine.push({id:'mine:'+Date.now(),t:'mine',...o});save();W.form=false;W.edit=null;W.t='mine';W.q='';note=`Đã lưu "${o.en}".`;render()}});
+document.addEventListener('change',e=>{const t=e.target,s=S.set;switch(t.dataset.c){
+  case'topic':s.topic=t.value;break;case'voice':s.voice=t.value;break;case'rate':s.rate=+t.value;break;case'front':s.front=t.value;break;
+  case'npd':s.newPerDay=Math.min(50,Math.max(1,Math.round(+t.value)||10));break;
+  case'hide':D.hide=t.checked;D.show=false;render();return;case'wt':W.t=t.value;$('#rows').innerHTML=wordRows();return;
+  case'vmode':V.mode=t.value;t.blur();return;case'vrate':V.rate=+t.value;if(V.ready)V.p.setPlaybackRate(V.rate);t.blur();return;
+  case'vhide':V.hide=t.checked;t.blur();drawShadow();return;case'vvi':S.set.vi=t.checked;t.blur();trMsg('');save();drawShadow();return;case'vboth':V.both=t.checked;t.blur();return;
+  case'imp':importFile(t.files[0]);return;default:return}save();render()});
+document.addEventListener('input',e=>{if(e.target.id==='vtxt'&&V){const x=e.target.value.replace(/\s+/g,' ').trim();if(x){const s=V.v.segs[V.i];s[2]=x;if(s[3]&&!s[4]){s.length=3;showVi(V.i)}trSoon(900);save();const m=$('#now .mean');if(m&&!V.hide)m.textContent=x}}
+  if(e.target.id==='vvi'&&V){const s=V.v.segs[V.i],x=e.target.value.trim();if(x){s[3]=x;s[4]=1}else s.length=3;showVi(V.i);save()}
+  if(e.target.dataset.c==='q'){W.q=e.target.value;$('#rows').innerHTML=wordRows()}});
+document.addEventListener('keydown',e=>{
+  if(e.target.id==='vtxt'&&V&&!e.isComposing){const t=e.target,one=t.selectionStart===t.selectionEnd; // go nhu soan van ban: Enter tach, Backspace dau cau / Delete cuoi cau thi gop
+    if(e.key==='Enter'){e.preventDefault();if(!e.repeat)splitSeg()}else if(e.key==='Escape')ACT.vdone();
+    else if(e.key==='Backspace'&&one&&!t.selectionStart&&V.i&&!e.repeat){e.preventDefault();joinSeg(V.i-1)}
+    else if(e.key==='Delete'&&one&&t.selectionStart===t.value.length&&!e.repeat){e.preventDefault();joinSeg(V.i)}return}
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(view==='shadow'&&V){const k={ArrowLeft:'vprev',ArrowRight:'vnext',ArrowUp:'vplay',ArrowDown:'vrec',KeyM:'vmine'}[e.code];
+    if(k){e.preventDefault();ACT[k]()}else if(e.code==='Space'){e.preventDefault();if(rec||!V.ready)return;if(V.on){pauseV();drawShadow()}else{const t=V.p.getCurrentTime(),s=V.v.segs[V.i];if(t>s[0]&&t<s[1]-.2){V.on=V.armed=true;V.p.playVideo();drawShadow()}else playSeg()}}}
+  else if(view==='flash'&&F&&F.q[0]){if(e.code==='Space'&&!F.open){e.preventDefault();ACT.flip()}else if(F.open&&/^[123]$/.test(e.key))rate(+e.key-1);else if(e.key.toLowerCase()==='r'&&(F.open||S.set.front==='en'))speak(F.q[0].en)}
+  else if(view==='listen'&&L&&L.mode==='pick'&&L.q[L.i]&&!L.ans&&/^[1-4]$/.test(e.key)&&L.opts[+e.key-1])ACT.pick({dataset:{v:+e.key-1}})});
+render();
+</script>
+</body>
+</html>
