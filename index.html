@@ -627,7 +627,7 @@ function moveSeg(k){if(!V||k<0||k>=V.v.segs.length)return;stopRec();note='';setI
 function recSeg(){if(rec){stopRec();return}const d=V,k=d.i;note='';pauseV();hush();if(player)player.pause();
   startRec((u,err)=>{if(err)note=err;else{if(d.rec[k])URL.revokeObjectURL(d.rec[k]);d.rec[k]=u}render()},()=>V===d,()=>{if(d.both)playSeg()})}
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-VIEWS.shadow=()=>{if(!LOCAL)return'<h1>Shadowing</h1><p>Phần này chỉ chạy khi mở app bằng link web.</p>';
+VIEWS.shadow=()=>{if(!LOCAL)return`<h1>Shadowing</h1><p><b>Chưa xem được video ở đây</b>, vì bạn đang mở app thẳng từ file HTML và YouTube không chạy kiểu này.</p>${S.vids.length?`<p>${S.vids.length} video của bạn vẫn còn, chưa mất gì. Để luyện tiếp: vào Cài đặt, bấm "Lưu tiến độ ra file", rồi mở app bằng link dưới đây và bấm "Khôi phục từ file".</p>`:'<p>Hãy mở app bằng link dưới đây.</p>'}<p><a href="https://khanhluu46-cloud.github.io/Learn-english-app/">https://khanhluu46-cloud.github.io/Learn-english-app/</a></p>`;
   if(V)return`<div class="row sp"><h1 id="vt"></h1><button data-a="go" data-v="shadow">Danh sách video</button></div>
    <div class="sh"><div><div class="yt"><div id="yt"></div></div><div class="row small" style="margin:12px 0"><label>Hết câu: <select data-c="vmode"><option value="stop">Dừng lại</option><option value="loop">Lặp lại câu</option><option value="cont">Phát tiếp</option></select></label><label>Tốc độ: <select data-c="vrate"><option value="0.5">0,5</option><option value="0.75">0,75</option><option value="1" selected>1</option></select></label></div>
    <div class="row small"><label><input type="checkbox" data-c="vhide"> Ẩn chữ</label><label><input type="checkbox" data-c="vvi"${S.set.vi?' checked':''}> Hiện tiếng Việt</label><label><input type="checkbox" data-c="vboth"> Thu âm cùng lúc với video (nên đeo tai nghe)</label></div><div id="trs" class="small mut" role="status" style="margin-top:8px"></div></div>
@@ -714,9 +714,10 @@ VIEWS.set=()=>{const v=voice();return`<h1>Cài đặt</h1>${note?`<div class="fb
   <h2>Sao lưu</h2><p>Tiến độ nằm trong trình duyệt này. Xóa dữ liệu duyệt web hoặc đổi trình duyệt sẽ mất, nên hãy sao lưu mỗi tuần.</p>
   <div class="row"><button data-a="export">Lưu tiến độ ra file</button><button data-a="import">Khôi phục từ file</button><input type="file" id="imp" accept=".json" data-c="imp" hidden></div>`};
 function exportFile(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.href=u;a.download='hoc_tieng_anh_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);note='Đã tạo file sao lưu trong thư mục tải xuống.';render()}
+const sumUp=o=>`${o.vids.length} video Shadowing (${o.vids.reduce((a,v)=>a+v.segs.length,0)} câu), ${Object.keys(o.cards).length} từ đã học, ${o.mine.length} từ tự thêm`;
 async function importFile(f){if(!f)return;let n=null;try{n=clean(JSON.parse(await f.text()))}catch(e){}
   if(!n){alert('File này không phải bản sao lưu của app.');render();return}
-  if(confirm(`File có ${Object.keys(n.cards).length} từ đã học và ${n.mine.length} từ tự thêm. Thay toàn bộ tiến độ hiện tại?`)){S=n;save();note='Đã khôi phục tiến độ.'}render()}
+  if(confirm(`File có: ${sumUp(n)}.\n\nHiện tại đang có: ${sumUp(S)}.\n\nThay toàn bộ tiến độ hiện tại bằng dữ liệu trong file?`)){S=n;save();note=saveErr?'Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng tab.':`Đã khôi phục: ${sumUp(n)}.${n.vids.length?LOCAL?' Mở tab Shadowing để luyện tiếp.':' Video chỉ xem được khi mở app bằng link web hoặc Mo_App.bat.':''}`}render();window.scrollTo(0,0)}
 
 /* ---------- Su kien ---------- */
 const ACT={go:b=>go(b.dataset.v),say:b=>speak(b.dataset.t),flip(){if(F&&F.q[0]&&!F.open){F.open=true;render();if(S.set.front==='vi')autoSay()}},rate:b=>rate(+b.dataset.v),more(){startFlash(true);render()},
