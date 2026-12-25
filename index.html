@@ -38,6 +38,7 @@ input[type=text],input[type=search]{width:100%}input[type=checkbox]{min-height:0
 .opts{display:grid;gap:10px;margin:16px 0}.opts button{text-align:left}
 .opts .r{background:var(--okbg);border-color:var(--ok);opacity:1}.opts .w{background:var(--badbg);border-color:var(--bad);opacity:1}
 .fb{padding:14px 16px;border-radius:6px;margin:14px 0}.fb.r{background:var(--okbg);color:var(--ok)}.fb.w{background:var(--badbg);color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none}
 .miss{color:var(--bad);font-weight:700;text-decoration:underline}
 .warn{background:var(--warnbg);color:var(--warn);padding:12px 16px;border-radius:6px;margin-bottom:18px}
 table{border-collapse:collapse;width:100%}td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -56,7 +57,15 @@ main.wide{max-width:1180px}.sh{display:grid;grid-template-columns:minmax(0,1.15f
 @media(max-width:1000px){.sh{grid-template-columns:minmax(0,1fr)}}@media(hover:none){.keys{display:none}}
 textarea{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:10px}
 .rec{background:var(--bad);color:var(--bg);border-color:var(--bad)}
-@media(max-width:720px){.app{display:block}nav{display:flex;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--line)}nav b{display:none}nav button{width:auto;white-space:nowrap}main{padding:20px 16px}.form{grid-template-columns:1fr}.word{font-size:29px}.line{max-width:94%}td{overflow-wrap:anywhere}td:last-child{white-space:normal;width:120px}td:last-child button{margin-top:4px}}
+@media(max-width:720px){.app{display:block}nav{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border:0;border-bottom:1px solid var(--line)}nav b{display:none}nav button{width:auto;white-space:nowrap;padding:7px 10px;margin:0}main{padding:20px 16px}.form{grid-template-columns:1fr}.word{font-size:29px}.line{max-width:94%}td{overflow-wrap:anywhere}td:last-child{white-space:normal;width:120px}td:last-child button{margin-top:4px}}
+.form .full{grid-column:1/-1}.form textarea{display:block;width:100%;margin-top:4px;color:var(--ink);font-size:16px;resize:vertical}
+.cex{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.cex button{flex:none}
+.cg{margin:0}.cg div{margin-bottom:12px}.cg dt{font-weight:600}.cg dd{margin:0}.cg s{color:var(--bad)}.cg b{color:var(--ok)}
+.ct{font-size:19px;max-width:65ch}.ct mark{background:var(--soft);color:var(--acc);font-weight:600;padding:1px 5px;border-radius:4px}
+.opts button[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}.cr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.ml{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 20px;margin:14px 0}.ml>p:last-child{margin-bottom:0}.ml .n{display:block;font-size:14px;color:var(--mut)}
+.ml textarea{display:block;width:100%;margin-top:4px;font-size:16px;color:var(--ink);resize:vertical}.ml .me{border-left:3px solid var(--acc);padding-left:12px}
+details>summary{cursor:pointer;font-weight:600;padding:8px 0}
 </style>
 </head>
 <body>
@@ -404,6 +413,683 @@ A> How long will that take?|Việc đó mất bao lâu?
 B> I'll confirm the date by tomorrow.|Chậm nhất ngày mai tôi sẽ xác nhận ngày.
 </script>
 
+<!-- HOC THEO CUM. # ma|nhom d/f|cum|nghia ; ? khi nao dung ; + cach ghep ; ! cau sai → cau dung ; - vi du|nghia ; V cau tu dich ; E dap an, ___ la cho dien cum thay the ; ~ cum thay the|ghi chu -->
+<script type="text/plain" id="cumdata">
+# feel-like|d|Feel like + V-ing|cảm thấy muốn làm gì đó
+? Nói về ý muốn lúc đó, giọng thân mật. Hay gặp ở câu phủ định và câu hỏi.
++ feel like + động từ thêm -ing, hoặc + danh từ: I feel like a coffee.
+! I feel like to go out. → I feel like going out.
+- I don't feel like cooking tonight.|Tối nay tôi không muốn nấu ăn.
+- Do you feel like going for a walk?|Bạn có muốn đi dạo không?
+- I don't feel like working overtime today.|Hôm nay tôi không muốn tăng ca.
+V Sau một ngày làm việc căng thẳng, tôi thường không muốn ra ngoài mà chỉ muốn ở nhà nghe nhạc và thư giãn.
+E After a stressful day, I usually don't feel like going out. I just want to stay at home, listen to music and ___.
+~ relax|thư giãn, dùng được mọi lúc
+~ unwind|thư giãn sau khi căng thẳng, hợp câu này nhất
+~ blow off some steam|xả căng thẳng, thường bằng việc gì đó sôi nổi
+~ let my hair down|xõa, vui chơi thoải mái, hợp với đi chơi hơn là ở nhà
+
+# be-used-to|d|Be used to + V-ing|đã quen với việc gì
+? Nói về việc bây giờ thấy bình thường, không còn lạ hay khó nữa.
++ am / is / are + used to + động từ thêm -ing, hoặc + danh từ: I'm used to the noise.
+! I'm used to get up early. → I'm used to getting up early.
+- I'm used to working with tight deadlines.|Tôi quen làm việc với thời hạn gấp rồi.
+- She isn't used to driving in the city.|Cô ấy chưa quen lái xe trong thành phố.
+- Are you used to the weather here?|Bạn đã quen với thời tiết ở đây chưa?
+V Lúc đầu thì khó, nhưng giờ tôi đã quen với việc dậy sớm.
+E It was hard at first, but now I'm used to ___.
+~ getting up early|dậy sớm, ra khỏi giường
+~ waking up early|thức giấc sớm, chưa chắc đã ra khỏi giường
+~ being an early bird|làm người hay dậy sớm, cách nói vui
+
+# used-to|d|Used to + V|trước đây từng, giờ không còn nữa
+? Nói về thói quen hoặc tình trạng trong quá khứ mà nay đã khác.
++ used to + động từ nguyên mẫu. Câu hỏi và phủ định dùng did: Did you use to…? / I didn't use to…
+! I used to playing soccer. → I used to play soccer.
+- I used to live in Hue.|Trước đây tôi sống ở Huế.
+- We used to draw everything by hand.|Trước đây chúng tôi vẽ tay mọi thứ.
+- Did you use to work here?|Trước đây bạn từng làm ở đây à?
+V Trước đây tôi hay thức khuya, nhưng bây giờ tôi đi ngủ lúc mười giờ.
+E I used to ___, but now I go to bed at ten.
+~ stay up late|thức khuya, cách nói thông dụng nhất
+~ be a night owl|là "cú đêm", người hay thức khuya
+~ stay up until midnight|thức đến nửa đêm
+
+# end-up|d|End up + V-ing|rốt cuộc lại làm gì
+? Nói về kết quả ngoài dự định: định làm một đằng, cuối cùng lại ra một nẻo.
++ end up + động từ thêm -ing. Quá khứ là ended up. Cũng nói: end up in / at + nơi chốn.
+! We ended up to stay home. → We ended up staying home.
+- I ended up buying both.|Rốt cuộc tôi mua cả hai.
+- We got lost and ended up in a small village.|Chúng tôi bị lạc và cuối cùng tới một ngôi làng nhỏ.
+- If you don't plan ahead, you'll end up paying more.|Nếu không tính trước, rốt cuộc bạn sẽ tốn nhiều tiền hơn.
+V Chúng tôi định đi ăn ngoài, nhưng trời mưa nên rốt cuộc lại ở nhà và gọi đồ ăn về.
+E We planned to eat out, but it rained, so we ended up staying home and ___.
+~ ordering in|gọi đồ ăn về nhà
+~ getting takeout|mua đồ ăn mang về, thường là tự đi lấy
+~ having food delivered|cho người giao đồ ăn tới
+
+# cant-wait|d|Can't wait to + V|rất nóng lòng muốn làm gì
+? Nói khi đang háo hức về một việc sắp tới. Giọng thân mật, vui.
++ can't wait to + động từ nguyên mẫu, hoặc can't wait for + danh từ: I can't wait for the weekend.
+! I can't wait seeing you. → I can't wait to see you.
+- I can't wait to see you.|Tôi nóng lòng được gặp bạn.
+- We can't wait to try the new machine.|Chúng tôi rất háo hức được thử máy mới.
+- The kids can't wait for Tet.|Bọn trẻ mong Tết lắm.
+V Tuần này bận quá. Tôi rất mong đến kỳ nghỉ để được nghỉ ngơi.
+E This week has been so busy. I can't wait to go on vacation and ___.
+~ take it easy|nghỉ ngơi thong thả, không làm gì nặng
+~ get some rest|nghỉ ngơi cho lại sức
+~ recharge my batteries|"sạc lại pin", lấy lại năng lượng
+
+# it-takes|d|It takes + (người) + thời gian + to + V|mất bao lâu để làm gì
+? Nói về thời gian cần cho một việc. Rất hay dùng khi hỏi đường, hẹn giờ, báo tiến độ.
++ It takes (me / us…) + thời gian + to + động từ nguyên mẫu. Quá khứ là took, tương lai là will take.
+! I take 30 minutes to go to work. → It takes me 30 minutes to get to work.
+- It takes me 20 minutes to get to work.|Tôi mất 20 phút để đi làm.
+- How long does it take to assemble this chair?|Lắp cái ghế này mất bao lâu?
+- It took us two days to finish the drawings.|Chúng tôi mất hai ngày để làm xong bản vẽ.
+V Bình thường tôi mất nửa tiếng để về nhà, nhưng hôm nay mất cả tiếng vì kẹt xe.
+E It usually takes me half an hour to get home, but today it took an hour because ___.
+~ traffic was heavy|xe cộ đông, cách nói thông dụng
+~ I got stuck in traffic|tôi bị kẹt xe
+~ it was rush hour|đang giờ cao điểm
+
+# might-as-well|d|Might as well + V|thôi thì cứ làm gì luôn
+? Đề nghị một việc vì không có lựa chọn nào hay hơn, hoặc tiện thì làm luôn.
++ might as well + động từ nguyên mẫu, không có to. Hay đi sau so hoặc since.
+! We might as well to wait. → We might as well wait.
+- We're early, so we might as well get a coffee.|Mình tới sớm, thôi thì đi uống cà phê luôn.
+- Since you're here, you might as well stay for dinner.|Đã tới đây rồi thì ở lại ăn tối luôn đi.
+- The bus is late. We might as well walk.|Xe buýt trễ rồi. Thôi thì mình đi bộ.
+V Muộn rồi và ai cũng mệt. Thôi thì hôm nay nghỉ ở đây.
+E It's late and everyone is tired. We might as well ___.
+~ call it a day|kết thúc công việc hôm nay, hợp câu này nhất
+~ stop here for today|dừng ở đây cho hôm nay, dễ hiểu
+~ finish this tomorrow|để mai làm nốt
+
+# look-forward|d|Look forward to + V-ing|mong chờ việc gì
+? Lịch sự hơn "can't wait". Hay dùng để kết thúc email công việc.
++ look forward to + động từ thêm -ing, hoặc + danh từ. Chữ to ở đây là giới từ nên phải dùng -ing.
+! I look forward to hear from you. → I look forward to hearing from you.
+- I look forward to hearing from you.|Tôi mong nhận được hồi âm của bạn.
+- I'm looking forward to the weekend.|Tôi đang mong đến cuối tuần.
+- We look forward to working with you.|Chúng tôi mong được hợp tác với bạn.
+V Cảm ơn thời gian của bạn. Tôi mong được gặp bạn vào tuần sau.
+E Thank you for your time. I look forward to ___ next week.
+~ meeting you|gặp bạn, dùng khi gặp lần đầu
+~ seeing you|gặp lại bạn, dùng khi đã quen
+~ catching up with you|gặp và trò chuyện sau một thời gian, thân mật
+
+# would-you-mind|d|Would you mind + V-ing?|phiền bạn làm giúp việc gì được không?
+? Nhờ vả lịch sự. Nghĩa gốc là "bạn có ngại không", nên đồng ý thì trả lời: No, not at all.
++ Would you mind + động từ thêm -ing? Xin phép cho mình làm thì nói: Would you mind if I + quá khứ?
+! Would you mind to open the door? → Would you mind opening the door?
+- Would you mind closing the window?|Phiền bạn đóng cửa sổ giúp được không?
+- Would you mind waiting a few minutes?|Phiền bạn đợi vài phút được không?
+- Would you mind if I sat here?|Tôi ngồi đây có phiền bạn không?
+V Xin lỗi, tôi nghe chưa rõ. Phiền bạn nói lại được không?
+E Sorry, I didn't catch that. Would you mind ___?
+~ saying that again|nói lại câu đó, tự nhiên nhất
+~ repeating that|nhắc lại, hơi trang trọng hơn
+~ speaking up a little|nói to hơn một chút
+
+# have-trouble|d|Have trouble + V-ing|gặp khó khăn khi làm gì
+? Nói về việc mình làm chưa được hoặc thấy khó.
++ have trouble + động từ thêm -ing, hoặc have trouble with + danh từ. Trouble không thêm s.
+! I have troubles to sleep. → I have trouble sleeping.
+- I have trouble sleeping when it's hot.|Trời nóng là tôi khó ngủ.
+- Are you having trouble opening the file?|Bạn đang không mở được file à?
+- We had trouble with the glue last week.|Tuần trước chúng tôi gặp trục trặc với keo.
+V Tôi khó theo kịp khi người ta nói nhanh.
+E I have trouble ___ when people speak fast.
+~ keeping up|theo kịp, hợp câu này nhất
+~ following along|nghe và hiểu theo mạch câu chuyện
+~ catching every word|nghe rõ từng từ
+
+# run-out-of|d|Run out of + N|hết, dùng hết thứ gì
+? Nói khi một thứ đã dùng hết. Sắp hết thì nói: running out of hoặc running low on.
++ run out of + danh từ. Quá khứ là ran out of. Chủ ngữ là người, không phải đồ vật.
+! We run out milk. → We ran out of milk.
+- We ran out of milk this morning.|Sáng nay nhà mình hết sữa.
+- We're running out of time.|Chúng ta sắp hết giờ rồi.
+- The shop ran out of screws yesterday.|Hôm qua xưởng hết vít.
+V Nhà mình sắp hết gạo rồi. Trên đường về anh ghé cửa hàng mua nhé?
+E We're running out of rice. Could you ___ on your way home?
+~ stop by the store|ghé qua cửa hàng
+~ swing by the store|tạt qua cửa hàng, thân mật hơn
+~ pick some up|mua một ít mang về
+
+# supposed-to|f|Be supposed to + V|đáng lẽ phải, theo kế hoạch thì phải
+? Nói về điều đúng theo kế hoạch, bản vẽ hoặc quy định, nhất là khi thực tế lại khác.
++ am / is / are + supposed to + động từ nguyên mẫu. Dùng was / were khi đáng lẽ đã phải xảy ra.
+! This hole supposed to be here. → This hole is supposed to be here.
+- This panel is supposed to be 18 millimeters thick.|Theo thiết kế, tấm này phải dày 18 mm.
+- The order was supposed to ship on Monday.|Đáng lẽ đơn hàng phải xuất hôm thứ Hai.
+- What am I supposed to do with these parts?|Tôi phải làm gì với mấy chi tiết này?
+V Hai chi tiết này đáng lẽ phải khít nhau, nhưng lại có khe hở.
+E These two parts are supposed to ___, but there's a gap.
+~ fit together|lắp khít với nhau
+~ sit flush|nằm phẳng mặt, không so le
+~ line up|thẳng hàng với nhau
+
+# make-sure|f|Make sure (that) + câu|đảm bảo rằng, nhớ kiểm tra cho chắc
+? Dặn dò hoặc nhắc người khác kiểm tra. Rất hay dùng trong xưởng.
++ make sure + chủ ngữ + động từ. Việc sắp làm vẫn chia hiện tại, không dùng will.
+! Make sure the screws will be tight. → Make sure the screws are tight.
+- Make sure all the screws are tight.|Nhớ kiểm tra tất cả vít đã siết chặt.
+- Make sure you save the file first.|Nhớ lưu file trước nhé.
+- Please make sure nothing is missing.|Làm ơn kiểm tra cho chắc là không thiếu gì.
+V Trước khi cắt, hãy đảm bảo các kích thước là đúng.
+E Before you cut, make sure the dimensions ___.
+~ are correct|là đúng, dùng được mọi lúc
+~ match the drawing|khớp với bản vẽ
+~ are up to date|là bản mới nhất
+
+# need-to-be|f|Need to be + V3|cần được làm gì
+? Nói về việc cần làm khi không cần nêu ai làm. Tiện cho báo lỗi và giao việc.
++ need / needs + to be + động từ cột 3 (V3 hoặc -ed).
+! This edge needs to sand. → This edge needs to be sanded.
+- This edge needs to be sanded.|Cạnh này cần được chà nhám.
+- The drawing needs to be updated.|Bản vẽ cần được cập nhật.
+- Do these holes need to be drilled again?|Mấy lỗ này có cần khoan lại không?
+V Chân ghế bị lung lay. Nó cần được siết chặt lại trước khi giao.
+E The chair leg is loose. It needs to be ___ before delivery.
+~ tightened|siết chặt lại, hợp câu này nhất
+~ fixed|sửa lại, nói chung
+~ replaced|thay cái khác
+
+# made-of|f|Be made of + vật liệu|được làm bằng
+? Nói về vật liệu mà nhìn vào vẫn nhận ra, như gỗ, thép, da.
++ am / is / are + made of + vật liệu. Khi vật liệu đã biến đổi hẳn thì dùng made from: Paper is made from wood.
+! The frame is made by plywood. → The frame is made of plywood.
+- The frame is made of plywood.|Khung được làm bằng ván ép.
+- What is this cover made of?|Lớp vỏ bọc này làm bằng gì?
+- The legs are made of solid oak.|Chân làm bằng gỗ sồi nguyên khối.
+V Bàn này làm bằng gỗ nguyên khối nên rất chắc chắn.
+E This table is made of solid wood, so it's very ___.
+~ sturdy|chắc chắn, không lung lay, hợp với đồ nội thất
+~ durable|bền, dùng được lâu
+~ heavy-duty|loại chịu tải nặng, hay nói về phụ kiện và đồ công nghiệp
+
+# line-up-with|f|Line up with + N|thẳng hàng, khớp vị trí với
+? Nói về vị trí của lỗ, cạnh hoặc chi tiết khi lắp ráp.
++ line up with + danh từ. Nói cả hai phía cùng lúc thì bỏ with: The holes line up.
+! The holes don't line up to the bracket. → The holes don't line up with the bracket.
+- The holes don't line up with the bracket.|Các lỗ không khớp với ke góc.
+- Does this edge line up with the side panel?|Cạnh này có thẳng hàng với tấm hông không?
+- Everything lines up perfectly.|Mọi thứ khớp hoàn toàn.
+V Các lỗ không khớp với ke góc. Chắc chúng bị khoan sai vị trí.
+E The holes don't line up with the bracket. I think they were drilled ___.
+~ in the wrong place|sai vị trí
+~ off-center|lệch tâm
+~ too far apart|cách nhau quá xa
+
+# instead-of|f|Instead of + V-ing|thay vì làm gì
+? So sánh hai cách làm và chọn một. Hữu ích khi đề xuất phương án.
++ instead of + động từ thêm -ing, hoặc + danh từ: Use screws instead of staples.
+! Instead of use glue, use screws. → Instead of using glue, use screws.
+- Let's use screws instead of staples.|Mình dùng vít thay cho ghim đi.
+- Instead of making a new part, we can modify this one.|Thay vì làm chi tiết mới, ta có thể sửa cái này.
+- I took the stairs instead of waiting for the elevator.|Tôi đi thang bộ thay vì chờ thang máy.
+V Thay vì mua ván mới, chúng ta có thể dùng ván thừa để tiết kiệm chi phí.
+E Instead of buying new boards, we can use leftover ones to ___.
+~ save money|tiết kiệm tiền, dùng được mọi lúc
+~ cut costs|cắt giảm chi phí, hay dùng trong công việc
+~ reduce waste|giảm hao phí vật liệu
+
+# as-soon-as|f|As soon as + câu|ngay khi
+? Hẹn làm một việc ngay sau một việc khác. Hay dùng khi trả lời khách hàng.
++ as soon as + chủ ngữ + động từ. Nói về tương lai vẫn chia hiện tại, vế kia mới dùng will.
+! I'll call you as soon as I will finish. → I'll call you as soon as I finish.
+- I'll call you as soon as I finish.|Xong là tôi gọi bạn ngay.
+- We'll start cutting as soon as the material arrives.|Vật liệu về là chúng tôi bắt đầu cắt ngay.
+- Please reply as soon as you can.|Vui lòng trả lời sớm nhất có thể.
+V Ngay khi khách hàng duyệt bản vẽ, chúng tôi sẽ bắt đầu sản xuất.
+E As soon as the customer ___, we'll start production.
+~ approves the drawing|duyệt bản vẽ, rõ ràng nhất
+~ signs off on the drawing|ký duyệt bản vẽ, hay dùng trong công việc
+~ gives us the green light|"bật đèn xanh", cho phép làm
+
+# enough-to|f|Adj + enough to + V|đủ … để làm gì
+? Nói một thứ có đạt yêu cầu hay không, như đủ chắc, đủ dài, đủ rộng.
++ tính từ đứng trước enough, sau đó là to + động từ. Không đạt thì thêm not.
+! It isn't enough strong to hold him. → It isn't strong enough to hold him.
+- Is this frame strong enough to hold 150 kilos?|Khung này có đủ chắc để chịu 150 kg không?
+- The screw isn't long enough to go through.|Vít không đủ dài để xuyên qua.
+- The box is big enough to fit two chairs.|Thùng đủ lớn để chứa hai cái ghế.
+V Thanh này không đủ chắc để đỡ mặt ngồi. Chúng ta nên gia cố nó.
+E This rail isn't strong enough to support the seat. We should ___.
+~ reinforce it|gia cố nó, từ đúng kỹ thuật nhất
+~ make it thicker|làm nó dày hơn
+~ add a brace|thêm một thanh giằng
+
+# come-up-with|f|Come up with + N|nghĩ ra, đưa ra ý tưởng hoặc giải pháp
+? Nói khi tự nghĩ ra một thứ mới: ý tưởng, kế hoạch, cách giải quyết.
++ come up with + danh từ. Quá khứ là came up with.
+! We came up a new design. → We came up with a new design.
+- We need to come up with a better solution.|Chúng ta cần nghĩ ra giải pháp tốt hơn.
+- Who came up with this idea?|Ai nghĩ ra ý tưởng này vậy?
+- She came up with a simple way to join the parts.|Cô ấy nghĩ ra một cách đơn giản để ghép các chi tiết.
+V Khách thấy giá quá cao, nên chúng ta cần nghĩ ra một thiết kế rẻ hơn.
+E The customer thinks the price is too high, so we need to come up with ___.
+~ a cheaper design|thiết kế rẻ hơn, cách nói thẳng
+~ a more affordable design|thiết kế giá dễ chịu hơn, lịch sự hơn với khách
+~ a way to bring the cost down|cách để hạ chi phí xuống
+
+# figure-out|f|Figure out + why / how / what…|tìm ra, hiểu ra
+? Nói khi phải suy nghĩ hoặc mày mò mới hiểu nguyên nhân hay cách làm.
++ figure out + why / how / what + chủ ngữ + động từ. Sau từ hỏi giữ trật tự câu kể.
+! I can't figure out why is it broken. → I can't figure out why it is broken.
+- I can't figure out why the file won't open.|Tôi không hiểu sao file không mở được.
+- Did you figure out how to fix it?|Bạn tìm ra cách sửa chưa?
+- Give me a minute. I'll figure it out.|Cho tôi một phút. Tôi sẽ tìm ra.
+V Máy cứ dừng hoài. Chúng ta cần tìm ra nguyên nhân.
+E The machine keeps stopping. We need to figure out ___.
+~ what's causing it|cái gì gây ra chuyện đó, hợp câu này nhất
+~ what's wrong with it|nó bị hỏng chỗ nào
+~ why it keeps happening|vì sao chuyện đó cứ lặp lại
+
+# prevent-from|f|Prevent + N + from + V-ing|ngăn không cho điều gì xảy ra
+? Giải thích tác dụng của một chi tiết hoặc một cách làm. Nói chuyện thường ngày có thể thay bằng stop hoặc keep.
++ prevent + danh từ + from + động từ thêm -ing.
+! This prevents the panel to move. → This prevents the panel from moving.
+- This stopper prevents the drawer from falling out.|Chốt chặn này giữ cho ngăn kéo không rơi ra.
+- The coating prevents the metal from rusting.|Lớp phủ giúp kim loại không bị gỉ.
+- Clamps prevent the parts from moving while the glue dries.|Kẹp giữ các chi tiết không xê dịch trong lúc keo khô.
+V Thanh giằng này giúp khung không bị lung lay.
+E This brace prevents the frame from ___.
+~ wobbling|lung lay, lắc lư, hợp câu này nhất
+~ twisting|bị vặn
+~ sagging|bị võng xuống
+
+# m-introduce|o|I'm + tên, + chức vụ + at + công ty|giới thiệu mình là ai|N|Viết lần đầu
+? Mail đầu tiên cho người chưa biết mình. Giới thiệu một câu, câu sau nói ngay lý do viết.
++ I'm + tên, + a / an / the + chức vụ + at + công ty. Trang trọng hơn: My name is… and I'm…
+! I'm Minh, design engineer in ABC Furniture. → I'm Minh, a design engineer at ABC Furniture.
+- I'm Minh, a design engineer at ABC Furniture.|Tôi là Minh, kỹ sư thiết kế ở ABC Furniture.
+- My name is Lan and I'm in charge of purchasing at ABC Furniture.|Tôi tên Lan, phụ trách mua hàng ở ABC Furniture.
+- I'm the new project engineer for your sofa order.|Tôi là kỹ sư dự án mới phụ trách đơn sofa của bạn.
+V Tôi là Minh, kỹ sư thiết kế ở ABC Furniture. Tôi có vài câu hỏi về phụ kiện của bên bạn.
+E I'm Minh, a design engineer at ABC Furniture. I ___ your hardware.
+~ have a few questions about|có vài câu hỏi về, dùng được mọi lúc
+~ would like to ask about|muốn hỏi về, lịch sự
+~ am interested in|quan tâm tới, khi muốn tìm hiểu để mua
+
+# m-writing-to|o|I'm writing to + V|tôi viết mail này để…|N|Nêu lý do viết
+? Câu mở đầu an toàn nhất khi viết cho khách hoặc nhà cung cấp. Người đọc biết ngay mail về việc gì.
++ I'm writing to + động từ nguyên mẫu: ask about, confirm, request, inform you that…
+! I'm writing for ask about the price. → I'm writing to ask about the price.
+- I'm writing to ask about the seat height.|Tôi viết để hỏi về chiều cao mặt ngồi.
+- I'm writing to confirm our meeting on Tuesday.|Tôi viết để xác nhận cuộc họp hôm thứ Ba.
+- I'm writing to request a sample of the new hinge.|Tôi viết để xin một mẫu bản lề mới.
+V Tôi viết mail này để hỏi về bản vẽ khung sofa A12.
+E I'm writing to ___ the drawing for sofa frame A12.
+~ ask about|hỏi về, thông dụng nhất
+~ check on|hỏi xem tình hình tới đâu
+~ request|xin, yêu cầu gửi, trang trọng hơn
+
+# m-could-you-tell|o|Could you tell me + wh…?|bạn cho tôi biết … được không?|N|Hỏi thông tin
+? Hỏi thông tin một cách lịch sự. Mail nội bộ có thể mở đầu bằng câu này luôn.
++ Could you tell me + what / when / how… + chủ ngữ + động từ. Sau từ hỏi giữ trật tự câu kể.
+! Could you tell me what is the lead time? → Could you tell me what the lead time is?
+- Could you tell me what the lead time is?|Bạn cho tôi biết thời gian giao hàng là bao lâu được không?
+- Could you tell me which screw size you used?|Bạn cho tôi biết đã dùng cỡ vít nào được không?
+- Could you tell me when the parts will arrive?|Bạn cho tôi biết khi nào hàng về được không?
+V Bạn cho tôi biết khi nào đơn hàng sẽ được xuất đi được không?
+E ___ when the order will ship?
+~ Could you tell me|bạn cho tôi biết được không, dùng được mọi lúc
+~ Could you let me know|tương tự, tự nhiên và nhẹ hơn
+~ Do you know|bạn có biết không, thân mật
+
+# m-would-you-be-able|o|Would you be able to + V?|bạn có thể … được không?|F|Nhờ việc
+? Nhờ một việc tốn công hoặc nhờ người chưa thân. Lịch sự hơn Can you…?
++ Would you be able to + động từ nguyên mẫu. Có thời hạn thì thêm by + ngày.
+! Would you able to send the file? → Would you be able to send the file?
+- Would you be able to send me the DXF file?|Bạn gửi giúp tôi file DXF được không?
+- Would you be able to join a short call tomorrow?|Ngày mai bạn tham gia một cuộc gọi ngắn được không?
+- Would you be able to ship the samples this week?|Bên bạn gửi mẫu trong tuần này được không?
+V Bạn có thể kiểm tra bản vẽ đính kèm giúp tôi trước thứ Sáu được không?
+E Would you be able to ___ the attached drawing before Friday?
+~ check|kiểm tra, dùng được mọi lúc
+~ review|xem xét kỹ và góp ý
+~ take a look at|xem qua, thân mật hơn
+
+# m-thanks-for|o|Thank you for + N / V-ing|cảm ơn vì…|N|Trả lời mail
+? Mở đầu khi trả lời mail của người khác. Cảm ơn một câu rồi vào việc.
++ Thank you for + danh từ hoặc động từ thêm -ing. Với đồng nghiệp dùng Thanks for…
+! Thank you for send the drawing. → Thank you for sending the drawing.
+- Thank you for your quick reply.|Cảm ơn bạn đã trả lời nhanh.
+- Thank you for sending the updated drawing.|Cảm ơn bạn đã gửi bản vẽ cập nhật.
+- Thanks for your email.|Cảm ơn mail của bạn.
+V Cảm ơn bạn đã trả lời nhanh. Tôi đã xem báo giá.
+E ___ your quick reply. I've looked at the quote.
+~ Thank you for|cảm ơn, lịch sự và dùng được mọi lúc
+~ Thanks for|cảm ơn, thân mật hơn
+~ I appreciate|tôi trân trọng, cũng lịch sự
+
+# m-regarding|o|Regarding + N, + câu|về việc…|F|Trả lời mail
+? Nhắc lại chủ đề người kia đã hỏi, rồi trả lời ngay. Tiện khi mail có nhiều việc.
++ Regarding + danh từ, dấu phẩy, rồi một câu đầy đủ. Không thêm to hay about.
+! Regarding to your question, we use plywood. → Regarding your question, we use plywood.
+- Regarding your question, the frame is made of plywood.|Về câu hỏi của bạn, khung được làm bằng ván ép.
+- Regarding the delivery date, we can ship on May 10.|Về ngày giao, chúng tôi có thể xuất hàng ngày 10 tháng 5.
+- Regarding the price, we'll send a new quote tomorrow.|Về giá, ngày mai chúng tôi sẽ gửi báo giá mới.
+V Về ngày giao hàng, chúng tôi có thể xuất hàng vào thứ Hai tới.
+E ___ the delivery date, we can ship next Monday.
+~ Regarding|về việc, ngắn gọn
+~ With regard to|về việc, trang trọng hơn
+~ As for|còn về, hay dùng khi chuyển sang ý khác
+
+# m-following-up|o|I'm following up on + N|tôi viết để hỏi lại về việc…|N|Nhắc việc chưa trả lời
+? Đã gửi mail mà chưa thấy trả lời. Lịch sự, không trách móc.
++ I'm following up on + danh từ. Nên nhắc lại ngày đã gửi để người kia dễ tìm.
+! I'm following up the quote. → I'm following up on the quote.
+- I'm following up on the quote I sent last Monday.|Tôi hỏi lại về báo giá đã gửi hôm thứ Hai tuần trước.
+- I'm following up on my email from May 3.|Tôi hỏi lại về mail tôi gửi ngày 3 tháng 5.
+- I'm just following up on the sample request.|Tôi chỉ muốn hỏi lại về yêu cầu gửi mẫu.
+V Tôi muốn hỏi lại về bản vẽ tôi đã gửi tuần trước.
+E I'm ___ the drawing I sent last week.
+~ following up on|hỏi lại, chuẩn nhất trong công việc
+~ checking in on|hỏi thăm tình hình, nhẹ nhàng hơn
+~ writing to ask again about|viết để hỏi lại lần nữa, dễ hiểu nhưng hơi thẳng
+
+# m-find-attached|o|Please find attached + N|tôi gửi kèm…|F|Gửi file, bản vẽ
+? Gửi file đính kèm. Mẫu này khá trang trọng, với đồng nghiệp nên dùng I've attached…
++ Please find attached + the / our… + danh từ, hoặc Please find the attached + danh từ. Nhớ nói rõ file gì.
+! Please find attached file. → Please find the attached file.
+- Please find attached the revised drawing.|Tôi gửi kèm bản vẽ đã sửa.
+- I've attached the BOM for sofa A12.|Tôi đã đính kèm BOM của sofa A12.
+- Please find attached our quote for 200 frames.|Tôi gửi kèm báo giá cho 200 khung.
+V Tôi gửi kèm bản vẽ đã sửa của khung ghế.
+E ___ the revised drawing of the chair frame.
+~ Please find attached|gửi kèm, trang trọng
+~ I've attached|tôi đã đính kèm, tự nhiên nhất
+~ Here is|đây là, thân mật
+
+# m-let-you-know|o|I'd like to let you know that + câu|tôi muốn báo cho bạn biết rằng…|N|Thông báo
+? Báo một tin hoặc một thay đổi. Dùng cho tin tốt lẫn tin bình thường.
++ I'd like to let you know that + chủ ngữ + động từ. Sau let là you know, không có to.
+! I'd like to let you to know that we moved. → I'd like to let you know that we moved.
+- I'd like to let you know that the samples are ready.|Tôi muốn báo cho bạn biết là mẫu đã xong.
+- I'd like to let you know that we changed the leg design.|Tôi muốn báo là chúng tôi đã đổi thiết kế chân.
+- Just to let you know, the order shipped this morning.|Báo để bạn biết, đơn hàng đã xuất sáng nay.
+V Tôi muốn báo cho bạn biết là mẫu đã sẵn sàng để kiểm tra.
+E ___ that the sample is ready for inspection.
+~ I'd like to let you know|tôi muốn báo cho bạn biết, dùng được mọi lúc
+~ I'm pleased to inform you|tôi vui mừng thông báo, trang trọng, chỉ cho tin tốt
+~ I wanted to let you know|tương tự, nhẹ nhàng hơn
+
+# m-noticed|o|We noticed + N / that + câu|chúng tôi phát hiện…|N|Báo lỗi
+? Báo lỗi mà không đổ lỗi cho ai. Nên nêu rõ mã hàng, số lượng và kèm ảnh.
++ We noticed + danh từ, hoặc We noticed that + câu. Tránh You made a mistake…
+! We noticed about a problem with the holes. → We noticed a problem with the holes.
+- We noticed a problem with the last shipment.|Chúng tôi phát hiện có vấn đề ở lô hàng vừa rồi.
+- We noticed that five panels are damaged.|Chúng tôi phát hiện năm tấm bị hư.
+- I noticed that the hole size is different from the drawing.|Tôi thấy cỡ lỗ khác với bản vẽ.
+V Chúng tôi phát hiện một số lỗ không khớp với bản vẽ.
+E We ___ some of the holes don't match the drawing.
+~ noticed that|phát hiện rằng, giọng nhẹ nhàng
+~ found that|kiểm tra và thấy rằng
+~ would like to report that|muốn báo rằng, trang trọng hơn
+
+# m-afraid|o|I'm afraid (that) + câu|rất tiếc phải báo là…|N|Báo trễ, báo tin xấu
+? Báo tin không vui một cách nhẹ nhàng. Afraid ở đây không có nghĩa là sợ.
++ I'm afraid + chủ ngữ + động từ. Câu tiếp theo nên nói cách giải quyết hoặc ngày mới.
+! I'm afraid to the order will be late. → I'm afraid the order will be late.
+- I'm afraid the order will be two days late.|Rất tiếc, đơn hàng sẽ trễ hai ngày.
+- I'm afraid we can't change the design now.|Rất tiếc, giờ chúng tôi không đổi thiết kế được nữa.
+- I'm afraid this fabric is out of stock.|Rất tiếc, loại vải này đã hết hàng.
+V Rất tiếc phải báo là đơn hàng sẽ bị trễ ba ngày.
+E ___ the order will be delayed by three days.
+~ I'm afraid|rất tiếc, tự nhiên và lịch sự
+~ Unfortunately,|không may là, trung tính
+~ We regret to inform you that|rất tiếc phải thông báo, rất trang trọng
+
+# m-apologize-for|o|I apologize for + N / V-ing|tôi xin lỗi vì…|F|Xin lỗi
+? Xin lỗi trong công việc. Xin lỗi một lần, rồi nói ngay cách xử lý.
++ I apologize for + danh từ hoặc động từ thêm -ing. Nhẹ hơn: Sorry for…
+! I apologize for reply late. → I apologize for the late reply.
+- I apologize for the late reply.|Tôi xin lỗi vì trả lời trễ.
+- We apologize for sending the wrong file.|Chúng tôi xin lỗi vì đã gửi nhầm file.
+- Sorry for the confusion.|Xin lỗi vì gây nhầm lẫn.
+V Tôi xin lỗi vì trả lời trễ. Tuần trước tôi đi công tác.
+E ___ the late reply. I was on a business trip last week.
+~ I apologize for|tôi xin lỗi vì, trang trọng
+~ I'm sorry for|tôi xin lỗi vì, dùng được mọi lúc
+~ Sorry for|xin lỗi vì, thân mật
+
+# m-hearing-from|c|I look forward to hearing from you|mong nhận được phản hồi của bạn|F|Chờ phản hồi
+? Câu kết quen thuộc khi cần người kia trả lời. Hợp với khách hàng và nhà cung cấp.
++ look forward to + động từ thêm -ing, hoặc + danh từ: I look forward to your reply.
+! I look forward to hear from you. → I look forward to hearing from you.
+- I look forward to hearing from you.|Mong nhận được phản hồi của bạn.
+- I look forward to your reply.|Tôi mong thư trả lời của bạn.
+- We look forward to working with you.|Chúng tôi mong được hợp tác với bạn.
+V Cảm ơn thời gian của bạn. Mong nhận được phản hồi của bạn.
+E Thank you for your time. I look forward to ___.
+~ hearing from you|nhận phản hồi của bạn, thông dụng nhất
+~ your reply|thư trả lời của bạn, ngắn gọn
+~ your feedback|ý kiến góp ý của bạn, khi đã gửi thứ gì để xem
+
+# m-let-me-know|c|Please let me know if / what + câu|cho tôi biết nếu… nhé|N|Chờ phản hồi
+? Câu kết dùng được cho gần như mọi mail. Lịch sự mà không quá trang trọng.
++ Please let me know if / what / when + chủ ngữ + động từ. Sau if chia hiện tại, không dùng will.
+! Please let me know if you will need anything. → Please let me know if you need anything.
+- Please let me know if you need more information.|Cho tôi biết nếu bạn cần thêm thông tin nhé.
+- Please let me know what you think.|Cho tôi biết ý kiến của bạn nhé.
+- Let me know if Friday works for you.|Báo tôi nếu thứ Sáu tiện cho bạn nhé.
+V Cho tôi biết nếu bạn cần thay đổi gì trên bản vẽ nhé.
+E Please let me know if you ___ the drawing.
+~ need any changes to|cần thay đổi gì ở, rõ ràng nhất
+~ have any comments on|có góp ý gì về
+~ see any problems with|thấy vấn đề gì ở
+
+# m-by-deadline|c|Could you please + V + by + thời hạn?|bạn làm giúp … trước … được không?|N|Nhắc thời hạn
+? Chốt việc cần làm và thời hạn ở cuối mail, để người đọc biết phải làm gì.
++ Could you please + động từ nguyên mẫu + by + ngày hoặc giờ. By là chậm nhất vào lúc đó, until là kéo dài tới lúc đó.
+! Could you please reply until Friday? → Could you please reply by Friday?
+- Could you please reply by Friday?|Bạn trả lời giúp chậm nhất là thứ Sáu được không?
+- Could you please confirm the size by noon tomorrow?|Bạn xác nhận kích thước chậm nhất trưa mai được không?
+- Could you please send the payment by June 5?|Bên bạn thanh toán chậm nhất ngày 5 tháng 6 được không?
+V Bạn xác nhận giúp tôi chậm nhất là thứ Sáu, để chúng tôi bắt đầu cắt được không?
+E Could you please confirm ___ so we can start cutting?
+~ by Friday|chậm nhất thứ Sáu
+~ by the end of the week|chậm nhất cuối tuần này
+~ as soon as possible|càng sớm càng tốt, hơi hối thúc
+
+# m-appreciate|c|I'd appreciate it if you could + V|tôi rất cảm kích nếu bạn có thể…|F|Nhờ và cảm ơn
+? Nhờ việc rất lịch sự ở cuối mail. Dùng khi nhờ gấp hoặc nhờ người cấp cao hơn.
++ I'd appreciate it if you could + động từ nguyên mẫu. Đừng bỏ chữ it.
+! I'd appreciate if you could reply today. → I'd appreciate it if you could reply today.
+- I'd appreciate it if you could reply today.|Tôi rất cảm kích nếu bạn trả lời trong hôm nay.
+- I'd appreciate it if you could check the attached file.|Tôi rất cảm kích nếu bạn kiểm tra file đính kèm.
+- We'd appreciate it if you could speed up the delivery.|Chúng tôi rất cảm kích nếu bên bạn giao nhanh hơn.
+V Tôi rất cảm kích nếu bạn có thể trả lời tôi trong hôm nay.
+E I'd appreciate it if you could ___ today.
+~ get back to me|trả lời lại cho tôi, tự nhiên nhất
+~ reply|trả lời, ngắn gọn
+~ send me an update|báo cho tôi tình hình mới
+
+# m-any-questions|c|If you have any questions, please + V|nếu có câu hỏi gì, xin cứ…|N|Đề nghị hỗ trợ thêm
+? Kết thúc mail gửi bản vẽ, báo giá hoặc hướng dẫn. Cho thấy mình sẵn sàng giải thích.
++ If you have any questions, + please + động từ. Feel free to + động từ nghe thân thiện hơn.
+! If you have any question, please contact with me. → If you have any questions, please contact me.
+- If you have any questions, please contact me.|Nếu có câu hỏi gì, xin liên hệ với tôi.
+- If you have any questions, feel free to call me.|Nếu có câu hỏi gì, cứ gọi cho tôi.
+- If anything is unclear, please let me know.|Nếu có gì chưa rõ, cho tôi biết nhé.
+V Nếu bạn có câu hỏi gì về báo giá, cứ liên hệ với tôi.
+E If you have any questions about the quote, please ___.
+~ feel free to contact me|cứ thoải mái liên hệ, thân thiện
+~ let me know|cho tôi biết, dùng được mọi lúc
+~ don't hesitate to contact me|đừng ngại liên hệ, trang trọng hơn
+
+# m-happy-to|c|I'd be happy to + V|tôi sẵn lòng…|N|Đề nghị hỗ trợ thêm
+? Chủ động đề nghị giúp ở cuối mail. Giọng tích cực, hợp với khách hàng.
++ I'd be happy to + động từ nguyên mẫu. I'd là viết tắt của I would.
+! I'd be happy to helping you. → I'd be happy to help you.
+- I'd be happy to set up a call.|Tôi sẵn lòng sắp xếp một cuộc gọi.
+- We'd be happy to send you a sample.|Chúng tôi sẵn lòng gửi mẫu cho bạn.
+- I'd be happy to answer any questions.|Tôi sẵn lòng trả lời mọi câu hỏi.
+V Nếu cần, tôi sẵn lòng gọi điện để giải thích thêm về bản vẽ.
+E If needed, I'd be happy to ___ to go over the drawing.
+~ set up a call|sắp xếp cuộc gọi
+~ meet online|họp trực tuyến
+~ stop by your office|ghé qua văn phòng bạn
+
+# m-thanks-advance|c|Thank you in advance for + N|cảm ơn trước vì…|F|Cảm ơn
+? Cảm ơn trước khi nhờ việc. Dễ nghe như coi việc đồng ý là đương nhiên, nên chỉ dùng cho việc nhỏ.
++ Thank you in advance for + danh từ. In advance đứng ngay sau Thank you hoặc ở cuối câu.
+! Thank you advance for your help. → Thank you in advance for your help.
+- Thank you in advance for your help.|Cảm ơn trước vì sự giúp đỡ của bạn.
+- Thank you in advance for your support.|Cảm ơn trước vì sự hỗ trợ của bạn.
+- Thanks in advance!|Cảm ơn trước nhé!
+V Làm ơn gửi lại cho tôi bản mới nhất. Cảm ơn trước vì sự giúp đỡ của bạn.
+E Please send me the latest version. ___ your help.
+~ Thank you in advance for|cảm ơn trước, trang trọng
+~ Thank you for|cảm ơn, an toàn nhất
+~ I really appreciate|tôi rất trân trọng, chân thành
+
+# m-thanks-again|c|Thanks again for + N / V-ing|cảm ơn lần nữa vì…|N|Cảm ơn
+? Kết thúc khi người kia đã giúp mình, hoặc đã cảm ơn ở đầu mail.
++ Thanks again for + danh từ hoặc động từ thêm -ing. Trang trọng hơn: Thank you again for…
+! Thanks again for help me. → Thanks again for helping me.
+- Thanks again for your help.|Cảm ơn lần nữa vì bạn đã giúp.
+- Thank you again for visiting our factory.|Cảm ơn bạn lần nữa vì đã ghé thăm nhà máy.
+- Thanks again for being so patient.|Cảm ơn lần nữa vì bạn đã kiên nhẫn.
+V Cảm ơn bạn lần nữa vì đã xử lý việc này nhanh như vậy.
+E Thanks again for ___ so quickly.
+~ taking care of this|lo xong việc này, tự nhiên nhất
+~ handling this|xử lý việc này
+~ getting back to me|trả lời lại cho tôi
+
+# m-inconvenience|c|We're sorry for the inconvenience|xin lỗi vì sự bất tiện|F|Xin lỗi
+? Kết thúc mail báo trễ hoặc báo lỗi. Đi kèm cách giải quyết thì mới thuyết phục.
++ We're sorry for + the / any + inconvenience. Inconvenience không thêm s. Trang trọng hơn: We apologize for…
+! Sorry for the inconveniences. → Sorry for the inconvenience.
+- We're sorry for the inconvenience.|Chúng tôi xin lỗi vì sự bất tiện này.
+- We apologize for any inconvenience this may cause.|Chúng tôi xin lỗi nếu việc này gây bất tiện.
+- Sorry for the trouble.|Xin lỗi đã làm phiền bạn.
+V Chúng tôi sẽ gửi chi tiết thay thế vào ngày mai. Xin lỗi vì sự bất tiện này.
+E We'll send replacement parts tomorrow. ___ the inconvenience.
+~ We're sorry for|chúng tôi xin lỗi vì, chân thành
+~ We apologize for|chúng tôi xin lỗi vì, trang trọng
+~ Thank you for understanding, and we're sorry for|cảm ơn đã thông cảm và xin lỗi vì
+
+# m-keep-updated|c|I'll keep you updated on + N|tôi sẽ báo bạn khi có tin mới về…|N|Hứa báo tiếp
+? Kết thúc khi việc chưa xong. Người đọc biết là mình vẫn theo dõi.
++ I'll keep you updated on + danh từ. Tương tự: I'll keep you posted, thân mật hơn.
+! I'll keep you update on the schedule. → I'll keep you updated on the schedule.
+- I'll keep you updated on the progress.|Tôi sẽ báo bạn khi có tiến triển.
+- I'll keep you posted.|Có gì mới tôi báo nhé.
+- We'll keep you updated on the delivery date.|Chúng tôi sẽ báo bạn khi có tin về ngày giao.
+V Chúng tôi đang kiểm tra nguyên nhân. Có tin mới tôi sẽ báo bạn.
+E We're looking into the cause. I'll ___.
+~ keep you updated|báo bạn khi có tin mới, dùng được mọi lúc
+~ keep you posted|báo bạn khi có tin, thân mật hơn
+~ get back to you by tomorrow|trả lời bạn chậm nhất ngày mai, cụ thể nên tốt nhất
+
+# m-best-regards|c|Best regards,|trân trọng (lời chào cuối mail)|N|Lời chào cuối
+? Dòng cuối trước tên. Best regards dùng được cho gần như mọi mail công việc.
++ Viết hoa chữ đầu tiên, có dấu phẩy ở cuối, xuống dòng rồi ghi tên.
+! Best Regard, → Best regards,
+- Best regards, Minh|Trân trọng, Minh
+- Kind regards, Minh|Trân trọng, Minh (ấm áp hơn một chút)
+- Sincerely, Minh|Trân trọng, Minh (rất trang trọng)
+V Tôi mong thư trả lời của bạn. Trân trọng, Minh
+E I look forward to your reply. ___, Minh
+~ Best regards|an toàn nhất trong công việc
+~ Kind regards|lịch sự, ấm áp hơn một chút
+~ Sincerely|rất trang trọng, thư chính thức hoặc xin việc
+
+# m-thanks-signoff|c|Thanks,|cảm ơn (lời chào cuối, thân mật)|T|Lời chào cuối
+? Lời chào cuối cho đồng nghiệp và người đã quen, nhất là khi vừa nhờ việc gì đó.
++ Thanks + dấu phẩy, xuống dòng rồi ghi tên. Mail trang trọng thì dùng Best regards.
+! Thank, → Thanks,
+- Thanks, Minh|Cảm ơn, Minh
+- Many thanks, Minh|Cảm ơn nhiều, Minh
+- Have a great weekend, Minh|Cuối tuần vui vẻ nhé, Minh
+V Khi nào xong thì báo tôi nhé. Cảm ơn, Minh
+E Let me know when it's done. ___, Minh
+~ Thanks|cảm ơn, hợp với đồng nghiệp
+~ Many thanks|cảm ơn nhiều, lịch sự hơn
+~ Best|thân, ngắn gọn, với người đã quen
+</script>
+
+<!-- TINH HUONG VIET MAIL. * ma|ten ; S tinh huong ; M y can noi o cau mo dau ; K y can noi o cau ket ; T tieu de ; C loi chao ; 1 cau mo dau mau ; 2 noi dung ; 3 cau ket mau ; X loi chao cuoi ; L luu y -->
+<script type="text/plain" id="maildata">
+* hoi-ban-ve|Hỏi lại kích thước trên bản vẽ
+S Bản vẽ khung sofa A12 của khách thiếu chiều cao mặt ngồi. Bạn cần khách xác nhận để bắt đầu cắt.
+M Nói lý do viết: hỏi về bản vẽ khung sofa A12.
+K Nhờ xác nhận chậm nhất thứ Sáu.
+T Question about sofa frame A12 drawing
+C Hi Anna,
+1 I'm writing to ask about the drawing for sofa frame A12.
+2 The seat height is missing on page 2. We need it before we can start cutting.
+3 Could you please confirm the seat height by Friday?
+X Best regards,
+L Mỗi mail chỉ nên hỏi một việc chính, và ghi rõ mã hàng ngay trong tiêu đề.
+
+* nha-cung-cap-moi|Viết lần đầu cho nhà cung cấp phụ kiện
+S Bạn muốn hỏi giá và xin mẫu ke góc từ một nhà cung cấp chưa từng liên hệ.
+M Giới thiệu tên, chức vụ, công ty, và nói mình quan tâm tới sản phẩm nào.
+K Cảm ơn và mong nhận phản hồi.
+T Request for quote: corner brackets
+C Dear Sales Team,
+1 I'm Minh, a design engineer at ABC Furniture. We're interested in your corner brackets.
+2 Could you send us your price list and two samples? We expect to order about 5,000 pieces per month.
+3 Thank you for your time. I look forward to hearing from you.
+X Kind regards,
+L Chưa biết tên người nhận thì dùng Dear Sales Team, đừng dùng Dear Sir.
+
+* gui-ban-ve|Gửi bản vẽ đã sửa cho khách duyệt
+S Bạn đã sửa bản vẽ chân ghế theo góp ý của khách và gửi lại để duyệt.
+M Cảm ơn góp ý, nói rằng gửi kèm bản vẽ đã sửa.
+K Bảo khách cho biết nếu còn cần thay đổi gì.
+T Revised drawing for chair C05: please review
+C Hi David,
+1 Thank you for your comments. I've attached the revised drawing for chair C05.
+2 We made the back legs 10 mm thicker and moved the bolt holes. All other dimensions are the same.
+3 Please let me know if you need any other changes.
+X Best regards,
+L Nói rõ đã sửa gì và phần nào giữ nguyên, để khách không phải dò lại cả bản vẽ.
+
+* nhac-bao-gia|Nhắc khách về báo giá chưa trả lời
+S Tuần trước bạn gửi báo giá 200 khung ghế, đến nay khách chưa trả lời.
+M Hỏi lại về báo giá, nhắc ngày đã gửi.
+K Đề nghị giải thích thêm hoặc gọi điện nếu khách cần.
+T Following up: quote for 200 chair frames
+C Hi Sarah,
+1 I'm following up on the quote I sent last Tuesday for 200 chair frames.
+2 The price is valid until the end of this month. If you approve it this week, we can ship by June 20.
+3 If you have any questions, I'd be happy to set up a call.
+X Best regards,
+L Đừng viết Why didn't you reply? Nhắc lại thông tin có ích, như hạn của báo giá, sẽ hiệu quả hơn.
+
+* bao-loi|Báo lỗi hàng cho nhà cung cấp
+S Lô tay nắm vừa nhận có 12 cái bị trầy. Bạn muốn được đổi hàng.
+M Báo phát hiện lỗi, nêu mã đơn hàng và số lượng.
+K Nhờ báo ngày gửi hàng thay thế.
+T Damaged handles in order 4512
+C Hi Kevin,
+1 We received order 4512 today and noticed that 12 handles are scratched.
+2 I've attached some photos. Could you send us replacements? We need them for an order that ships on May 15.
+3 I'd appreciate it if you could let me know the new delivery date.
+X Best regards,
+L Nêu số đơn, số lượng, kèm ảnh. Tránh You sent us bad products, vì nghe như trách móc.
+
+* bao-tre|Báo khách đơn hàng bị trễ
+S Ván ép về muộn nên đơn sofa sẽ xuất trễ ba ngày.
+M Báo tin trễ một cách nhẹ nhàng, nói trễ bao lâu.
+K Xin lỗi vì sự bất tiện và hứa báo tiếp tình hình.
+T Delivery update for order 3308
+C Hi Anna,
+1 I'm afraid order 3308 will be delayed by three days.
+2 Our plywood arrived late this week. The new shipping date is June 12, and the quality won't be affected.
+3 We're sorry for the inconvenience. I'll keep you updated on the progress.
+X Kind regards,
+L Báo càng sớm càng tốt, và luôn kèm ngày mới.
+</script>
+
 <script>
 "use strict";
 /* ---------- Doc noi dung ---------- */
@@ -417,19 +1103,32 @@ const TOPICS=[],ITEMS=[];
     else{const p=l.split('|');ITEMS.push({id:t.id+':'+p[0],t:t.id,en:p[0],ipa:p[1],vi:p[2],ex:p[3],exv:p[4]})}
   }})();
 
+const CUM=[]; // noi dung tab Hoc theo cum (nhom d, f) va Viet mail (nhom o = mo dau, c = ket thuc)
+(function(){let c=null;
+  for(const raw of document.getElementById('cumdata').textContent.split(/\r?\n/)){
+    const l=raw.trim();if(!l)continue;const x=l.slice(2),p=x.split('|');
+    switch(l[0]){case'#':c={id:p[0],g:p[1],cum:p[2],vi:p[3],lv:p[4]||'',cat:p[5]||'',when:'',how:'',err:'',exs:[],vn:'',en:'',alts:[]};CUM.push(c);break;
+      case'?':c.when=x;break;case'+':c.how=x;break;case'!':c.err=x;break;case'V':c.vn=x;break;case'E':c.en=x;break;case'-':c.exs.push([p[0],p[1]]);break;case'~':c.alts.push([p[0],p[1]])}
+  }})();
+
 /* ---------- Luu tru ---------- */
 const KEY='hoc_tieng_anh_v1',STEP=[0,1,3,7,14,30,60],KNOWN=4,LISTEN_N=8;
+const LV={T:'Thân mật',N:'Trung tính',F:'Trang trọng'};
 const DEF={newPerDay:10,rate:.9,voice:'',front:'en',topic:'all',vi:false};
 let S=blank(),saveErr=false;
-function blank(){return{app:'hoc_tieng_anh',cards:{},days:{},mine:[],vids:[],set:{...DEF}}}
+function blank(){return{app:'hoc_tieng_anh',cards:{},days:{},mine:[],vids:[],cum:{cards:{},mine:[],ok:[],hid:[],sit:[]},set:{...DEF}}}
 function clean(o){ // chi nhan du lieu dung dang
   if(!o||o.app!=='hoc_tieng_anh'||typeof o.cards!=='object'||!o.cards)return null;
   const n=blank(),num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d,isD=s=>/^\d{4}-\d\d-\d\d$/.test(s);
   for(const[k,c]of Object.entries(o.cards))if(c&&isD(c.due))n.cards[k]={b:Math.round(num(c.b,0,6,0)),due:c.due,miss:num(c.miss,0,1e6,0)};
-  for(const[k,d]of Object.entries(o.days||{}))if(isD(k)&&d)n.days[k]={n:num(d.n,0,1e6,0),r:num(d.r,0,1e6,0),l:num(d.l,0,1e6,0),t:num(d.t,0,1e6,0),s:num(d.s,0,1e6,0)};
+  for(const[k,d]of Object.entries(o.days||{}))if(isD(k)&&d)n.days[k]={n:num(d.n,0,1e6,0),r:num(d.r,0,1e6,0),l:num(d.l,0,1e6,0),t:num(d.t,0,1e6,0),s:num(d.s,0,1e6,0),c:num(d.c,0,1e6,0),m:num(d.m,0,1e6,0)};
   if(Array.isArray(o.vids))for(const v of o.vids)if(v&&/^[\w-]{11}$/.test(v.id)&&Array.isArray(v.segs)){const g=v.segs.filter(s=>Array.isArray(s)&&s[0]>=0&&s[1]>s[0]&&typeof s[2]==='string').map(s=>[+s[0],+s[1],s[2],...(typeof s[3]==='string'&&s[3]?[s[3],s[4]?1:0]:[])]);if(g.length) // cau: [dau, cuoi, tieng Anh, tieng Viet, 1 = tu go]
 n.vids.push({id:v.id,title:String(v.title||''),segs:g,at:Math.round(num(v.at,0,g.length-1,0))})}
   if(Array.isArray(o.mine))for(const m of o.mine)if(m&&m.id&&m.en&&m.vi)n.mine.push({id:String(m.id),t:'mine',en:String(m.en),ipa:String(m.ipa||''),vi:String(m.vi),ex:String(m.ex||''),exv:String(m.exv||'')});
+  const q=o.cum&&typeof o.cum==='object'?o.cum:{},str=v=>typeof v==='string'?v:'',prs=a=>Array.isArray(a)?a.filter(x=>Array.isArray(x)&&str(x[0])).map(x=>[x[0],str(x[1])]):[],ids=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[];
+  for(const[k,c]of Object.entries(q.cards||{}))if(c&&isD(c.due))n.cum.cards[k]={b:Math.round(num(c.b,0,6,0)),due:c.due,miss:num(c.miss,0,1e6,0)};
+  if(Array.isArray(q.mine))for(const m of q.mine)if(m&&str(m.id)&&str(m.cum)&&str(m.vi))n.cum.mine.push({id:m.id,g:['f','o','c'].includes(m.g)?m.g:'d',cum:m.cum,vi:m.vi,lv:LV[m.lv]?m.lv:'',cat:str(m.cat),when:str(m.when),how:str(m.how),err:str(m.err),exs:prs(m.exs),vn:str(m.vn),en:str(m.en),alts:prs(m.alts)});
+  n.cum.ok=ids(q.ok);n.cum.hid=ids(q.hid);n.cum.sit=ids(q.sit);
   const s=o.set||{};n.set={newPerDay:num(s.newPerDay,1,50,10),rate:num(s.rate,.5,1.2,.9),voice:String(s.voice||''),front:s.front==='vi'?'vi':'en',topic:String(s.topic||'all'),vi:!!s.vi};
   if(!['all','d','f','mine'].includes(n.set.topic)&&!TOPICS.some(t=>t.id===n.set.topic))n.set.topic='all';
   return n}
@@ -485,15 +1184,15 @@ async function startRec(cb,ok,started){if(recBusy||rec)return;recBusy=true;
 let player=null;function play(u){hush();if(player)player.pause();player=new Audio(u);player.play().catch(()=>{})}
 
 /* ---------- Dieu huong ---------- */
-const NAV=[['home','Hôm nay'],['flash','Thẻ từ'],['listen','Nghe'],['talk','Hội thoại'],['shadow','Shadowing'],['words','Danh sách từ'],['set','Cài đặt, sao lưu']];
+const NAV=[['home','Hôm nay'],['flash','Thẻ từ'],['listen','Nghe'],['talk','Hội thoại'],['cum','Học theo cụm'],['mail','Viết mail'],['shadow','Shadowing'],['words','Danh sách từ'],['set','Cài đặt, sao lưu']];
 let view='home',F=null,L=null,D=null,W={q:'',t:'all',edit:null,form:false},note='';
-function go(v){hush();if(player)player.pause();if(D){D.tok++;Object.values(D.rec).forEach(u=>URL.revokeObjectURL(u))}closeVid();view=v;stopRec();if(v!=='talk'&&v!=='shadow')freeMic();F=L=D=null;note='';VF=false;
+function go(v){hush();if(player)player.pause();if(D){D.tok++;Object.values(D.rec).forEach(u=>URL.revokeObjectURL(u))}closeVid();view=v;stopRec();if(v!=='talk'&&v!=='shadow')freeMic();F=L=D=C=M=null;CF={q:'',g:'all',edit:null,form:false};IMP=null;note='';VF=false;
   if(v==='flash')startFlash();if(v==='listen')L={mode:null};render();window.scrollTo(0,0)}
 function render(){if(view==='shadow'&&V&&$('#yt')){drawShadow();return} // ve lai ca trang se lam mat video dang phat
   main.classList.toggle('wide',view==='shadow'&&!!V);$('#nav').innerHTML='<b>Học tiếng Anh</b>'+NAV.map(n=>`<button data-a="go" data-v="${n[0]}"${view===n[0]?' class="on" aria-current="page"':''}>${n[1]}</button>`).join('');
   main.innerHTML=(saveErr?'<div class="warn" role="alert">Trình duyệt không cho lưu tiến độ. Hãy mở app bằng Chrome hoặc Edge ở chế độ bình thường (không ẩn danh).</div>':'')
-   +(!voice()&&['home','listen','talk'].includes(view)?'<div class="warn">Chưa tìm thấy giọng đọc tiếng Anh trên máy. Xem mục Cài đặt để chọn giọng khác.</div>':'')+VIEWS[view]()}
-const VIEWS={};
+   +(!voice()&&['home','listen','talk','cum','mail'].includes(view)?'<div class="warn">Chưa tìm thấy giọng đọc tiếng Anh trên máy. Xem mục Cài đặt để chọn giọng khác.</div>':'')+(INAPP?'<div class="warn">Bạn đang mở app bên trong Zalo hoặc Facebook, nên micro và khôi phục file có thể không chạy. Hãy bấm nút ... ở góc màn hình và chọn mở bằng Chrome hoặc Safari.</div>':'')+(IMP?impBox():'')+VIEWS[view]()}
+const VIEWS={},INAPP=/Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent);
 
 /* ---------- Hom nay ---------- */
 function nextStep(){const d=day();if(dueList().length+newLeft()>0)return'flash';if(d.l<LISTEN_N)return'listen';if(d.t<1)return'talk';return null}
@@ -504,6 +1203,7 @@ VIEWS.home=()=>{const d=day(),du=dueList().length,nw=newLeft(),st=nextStep(),a=a
   return`<h1>${st?'Bài học hôm nay':'Bạn đã xong bài hôm nay'}</h1><p class="mut">Khoảng 15 phút, làm lần lượt ba phần.</p>
   <p><label>Chủ đề: <select data-c="topic">${topicOpts(S.set.topic)}</select></label></p>
   <div class="panel steps">${row('flash','1. Thẻ từ',`${du} từ cần ôn, ${nw} từ mới`,du+nw===0)}${row('listen','2. Nghe',`${Math.min(d.l,LISTEN_N)}/${LISTEN_N} câu`,d.l>=LISTEN_N)}${row('talk','3. Hội thoại',`${Math.min(d.t,1)}/1 hội thoại`,d.t>=1)}</div>
+  <div class="panel steps" style="margin-top:14px">${[['cum','Học theo cụm','cụm'],['mail','Viết mail','mẫu']].map(x=>`<div><span class="t"><b>${x[1]}</b><br><span class="mut small">${cumDue(x[0]).length} ${x[2]} cần ôn, ${cumNewLeft(x[0])} ${x[2]} mới</span></span><button data-a="go" data-v="${x[0]}">Mở</button></div>`).join('')}</div>
   <h2>Tiến độ</h2><dl class="stats"><div><dt>ngày học liên tục</dt><dd>${streak()}</dd></div><div><dt>từ đã học</dt><dd>${seen.length}/${a.length}</dd></div><div><dt>từ đã thuộc</dt><dd>${kn}</dd></div></dl>
   ${weak.length?`<h2>Từ còn yếu</h2>${wordTable(weak)}`:''}`};
 
@@ -637,7 +1337,7 @@ VIEWS.shadow=()=>{if(!LOCAL)return`<h1>Shadowing</h1><p><b>Chưa xem được vi
    <p style="margin:16px 0 6px"><b>Lời thoại tiếng Anh</b></p><ol class="small" style="margin:0 0 10px;padding-left:22px"><li>Mở video trên YouTube, bấm "...thêm" ở phần mô tả.</li><li>Bấm "Hiện bản chép lời" (Show transcript), chọn tiếng Anh.</li><li>Bôi đen từ mốc giờ đầu đến cuối, Ctrl+C, rồi dán vào đây.</li></ol>
    <textarea name="txt" rows="8" style="width:100%" aria-label="Lời thoại có mốc giờ" placeholder="0:00&#10;Hello everyone...&#10;0:03&#10;Today we..."></textarea>
    <p class="small" style="margin-top:8px"><label>Hoặc chọn file phụ đề .srt, .vtt: <input type="file" name="file" accept=".srt,.vtt,.txt"></label></p><div class="row"><button class="pri">Tách câu và mở video</button><button type="button" data-a="vcancel">Hủy</button></div></form>`:''}
-  ${S.vids.length?`<table>${S.vids.map(v=>`<tr><td><b>${esc(v.title||'Video '+v.id)}</b><br><span class="mut small">Đang ở câu ${(v.at||0)+1}/${v.segs.length}</span></td><td><button data-a="vopen" data-v="${v.id}">Luyện</button> <button data-a="vdel" data-v="${v.id}">Xóa</button></td></tr>`).join('')}</table>`:VF?'':'<p>Chưa có video nào. Bấm "Thêm video" để bắt đầu.</p>'}`};
+  ${S.vids.length?`<table>${S.vids.map(v=>`<tr><td><b>${esc(v.title||'Video '+v.id)}</b><br><span class="mut small">Đang ở câu ${(v.at||0)+1}/${v.segs.length}</span></td><td><button data-a="vopen" data-v="${v.id}">Luyện</button> <button data-a="vdel" data-v="${v.id}">Xóa</button></td></tr>`).join('')}</table>`:VF?'':'<div class="panel"><p><b>Trình duyệt này chưa có video nào.</b></p><p>Đã học ở máy hoặc trình duyệt khác? Chọn file sao lưu (hoc_tieng_anh_....json) để mang video và tiến độ sang. Nếu chưa, bấm "Thêm video".</p><button class="pri" data-a="import">Khôi phục từ file</button><input type="file" id="imp" data-c="imp" class="vh" tabindex="-1" aria-hidden="true"></div>'}`};
 function drawShadow(){if(!V||!$('#now'))return;const g=V.v.segs,s=g[V.i],r=rec&&rec.state==='recording',hid=V.hide?'<i class="mut">Đang ẩn chữ</i>':esc(s[2]);
   $('#vt').textContent=V.v.title||'Shadowing';
   $('#now').innerHTML=`<div class="panel"><div class="mut small">Câu ${V.i+1}/${g.length}${V.on?', đang phát':''}</div><div class="mean" lang="en" style="margin:8px 0 4px">${hid}</div><div class="vi mut" style="margin-bottom:14px">${S.set.vi?esc(s[3]||'…'):''}</div>
@@ -694,6 +1394,109 @@ async function addVid(f){const id=ytId(f.elements.url.value),file=f.elements.fil
 // Bam vao video xong thi tra ban phim ve cho app, de phim mui ten van chay
 window.addEventListener('blur',()=>{if(V)setTimeout(()=>{const a=document.activeElement;if(V&&a&&a.tagName==='IFRAME'){a.blur();window.focus()}},150)});
 
+/* ---------- Hoc theo cum ----------
+   S.cum: cards = lich on; mine = cum tu them, hoac ban da sua cua cum co san (trung ma); ok = cum da duyet; hid = cum co san da xoa */
+let C=null,CF={q:'',g:'all',edit:null,form:false};
+const CNEW=3,SLOT='___';
+const tabOf=()=>view==='mail'?'mail':'cum',inTab=(i,t)=>(i.g==='o'||i.g==='c')===(t==='mail'),U=()=>view==='mail'?'mẫu':'cụm';
+function cumAll(t=tabOf()){const m=S.cum.mine,has=id=>CUM.some(c=>c.id===id);
+  return m.filter(x=>!has(x.id)).concat(CUM.filter(c=>!S.cum.hid.includes(c.id)).map(c=>m.find(x=>x.id===c.id)||c)).filter(i=>inTab(i,t))}
+const cumRaw=i=>CUM.includes(i)&&!S.cum.ok.includes(i.id); // con nguyen ban soan san va chua duyet
+const cumDue=t=>cumAll(t).filter(i=>S.cum.cards[i.id]&&S.cum.cards[i.id].due<=today());
+const cumNew=t=>cumAll(t).filter(i=>!S.cum.cards[i.id]);
+const cumNewLeft=(t=tabOf())=>Math.min(cumNew(t).length,Math.max(0,CNEW-(day()[t==='mail'?'m':'c']||0)));
+const cumSay=(i,k)=>i.en.replace(SLOT,()=>i.alts[k]?i.alts[k][0]:'').replace(/\s+([.?!,])/g,'$1').trim();
+function cumStart(q){C={q,open:false,guide:false,alt:0,done:0,total:q.length,seen:new Set()};cumShow()}
+function cumShow(){hush();const i=C.q[0];C.open=false;C.alt=0;C.guide=!!i&&(!S.cum.cards[i.id]||!i.vn);render();window.scrollTo(0,0)}
+function cumFlip(){const i=C&&C.q[0];if(!i||C.open)return;C.open=true;render();if(i.en)speak(cumSay(i,0))}
+function cumRate(v){const i=C&&C.q[0];if(!i||(i.vn&&!C.open))return;C.q.shift();const c=S.cum.cards[i.id]||{b:0,due:today(),miss:0};
+  if(!S.cum.cards[i.id])count(view==='mail'?'m':'c');
+  if(v){if(!C.seen.has(i.id))c.b=Math.min(6,c.b+1);else c.b=1;c.due=addDays(today(),STEP[c.b]);C.done++} // vua quen trong luot nay thi mai on lai
+  else{c.b=0;c.miss++;c.due=today();C.seen.add(i.id);C.q.splice(Math.min(2,C.q.length),0,i)}
+  S.cum.cards[i.id]=c;save();cumShow()}
+const cumEx=e=>`<div class="cex"><span><span lang="en">${esc(e[0])}</span>${e[1]?`<br><span class="mut">${esc(e[1])}</span>`:''}</span><button data-a="say" data-t="${esc(e[0])}" aria-label="Nghe: ${esc(e[0])}">Nghe</button>${view==='mail'?copyBtn(e[0]):''}</div>`;
+const copyBtn=t=>`<button data-a="copy" data-t="${esc(t)}" aria-label="Chép: ${esc(t)}">Chép</button>`;
+function cumErr(t){const p=t.split('→');return p.length===2?`<s lang="en">${esc(p[0].trim())}</s><br><b lang="en">${esc(p[1].trim())}</b>`:esc(t)}
+function cumGuide(i){const r=(t,h)=>h?`<div><dt>${t}</dt><dd>${h}</dd></div>`:'';
+  return`${i.when||i.how||i.err?`<h2>Hướng dẫn</h2><dl class="cg">${r('Khi nào dùng',esc(i.when))}${r('Cách ghép',esc(i.how))}${r('Lỗi hay gặp',i.err&&cumErr(i.err))}</dl>`:''}${i.exs.length?`<h2>Ví dụ: nghe và nhắc lại</h2>${i.exs.map(cumEx).join('')}`:''}`}
+function cumTask(i){if(!i.vn)return'';const k=C.alt,slot=i.en.includes(SLOT),p=i.en.split(SLOT);
+  return`<h2>${view==='mail'?'Tự viết câu này':'Tự dịch thành lời'}</h2><p class="ct">${esc(i.vn)}</p>${!C.open?'<button class="pri" data-a="cflip">Xem đáp án (Space)</button>'
+   :`<p class="ct" lang="en" role="status">${slot?esc(p[0])+(i.alts[k]?`<mark>${esc(i.alts[k][0])}</mark>`:'…')+esc(p.slice(1).join(SLOT)):esc(i.en)}</p><button data-a="say" data-t="${esc(cumSay(i,k))}">Nghe cả câu</button>${view==='mail'?' '+copyBtn(cumSay(i,k)):''}`}`}
+function cumAlts(i){if(!i.alts.length||(i.vn&&!C.open))return'';const slot=i.en.includes(SLOT);
+  return`<h2>Cụm thay thế</h2><p class="mut small">${slot?'Bấm từng cụm để ghép vào câu và nghe cả câu.':'Bấm từng cụm để nghe.'}</p><div class="opts" style="margin-top:0">${i.alts.map((a,k)=>`<button data-a="calt" data-v="${k}"${slot?` aria-pressed="${k===C.alt}"`:''}><b lang="en">${esc(a[0])}</b>${a[1]?`<br><span class="mut">${esc(a[1])}</span>`:''}</button>`).join('')}</div>`}
+const cumTag=i=>[{o:'Mở đầu',c:'Kết thúc'}[i.g],i.cat,LV[i.lv]].filter(Boolean).join(', ');
+function cumLearn(){const i=C.q[0],back=`<button data-a="go" data-v="${tabOf()}">Danh sách ${U()}</button>`;
+  if(!i)return`<h1>Xong lượt này</h1><p>Bạn đã học ${C.total} ${U()}. App sẽ nhắc ôn lại đúng ngày.</p><div class="row">${cumNew().length?'<button class="pri" data-a="cmore">Học thêm mới</button>':''}${back}<button data-a="go" data-v="home">Về trang Hôm nay</button></div>`;
+  return`<div class="row sp"><span class="mut">${S.cum.cards[i.id]?'Ôn lại':'Mới'}, còn ${C.q.length} ${U()}</span>${back}</div><div class="bar"><i style="width:${100*C.done/Math.max(1,C.done+C.q.length)}%"></i></div>
+  <h1 style="margin-top:18px">${esc(i.cum)}</h1><p class="mean">${esc(i.vi)}</p>${cumTag(i)?`<p class="mut">${esc(cumTag(i))}</p>`:''}
+  ${C.guide?cumGuide(i):'<button data-a="cguide">Xem hướng dẫn và ví dụ</button>'}${cumTask(i)}${cumAlts(i)}
+  ${!i.vn||C.open?`<div class="row" style="margin-top:24px"><button data-a="crate" data-v="0">1. Chưa nhớ</button><button class="pri" data-a="crate" data-v="1">2. Đã nhớ</button></div>`:''}
+  ${cumRaw(i)?`<div class="cr"><span class="mut small">Claude soạn, bạn chưa duyệt.</span><button data-a="cok" data-v="${esc(i.id)}">Duyệt ${U()} này</button><button data-a="cedit" data-v="${esc(i.id)}">Sửa</button></div>`:''}`}
+function cumRows(){const q=CF.q.trim().toLowerCase(),a=cumAll().filter(i=>(CF.g==='all'||(CF.g==='raw'?cumRaw(i):i.g===CF.g))&&(!q||[i.cum,i.vi,i.cat||'',i.vn,i.en,...i.exs.flat(),...i.alts.flat()].join(' ').toLowerCase().includes(q)));
+  const st=i=>{const c=S.cum.cards[i.id];return!c?'Chưa học':c.b>=KNOWN?'Đã thuộc':c.due<=today()?'Cần ôn':'Đang học'};
+  return`<p class="mut small">${a.length} ${U()}</p>`+(a.length?`<table>${a.map(i=>`<tr><td><b>${esc(i.cum)}</b><br>${esc(i.vi)}<br><span class="mut small">${view==='mail'?esc(cumTag(i))+'<br>':''}${st(i)}${cumRaw(i)?', chưa duyệt':''}</span></td><td><button data-a="cone" data-v="${esc(i.id)}">Học</button> <button data-a="cedit" data-v="${esc(i.id)}">Sửa</button> <button data-a="cdel" data-v="${esc(i.id)}">Xóa</button></td></tr>`).join('')}</table>`:'<p>Không tìm thấy kết quả phù hợp.</p>')}
+const CG={cum:[['d','Hằng ngày'],['f','Nội thất']],mail:[['o','Mở đầu'],['c','Kết thúc']]};
+function cumForm(){const e=cumAll().find(x=>x.id===CF.edit)||{exs:[],alts:[]},lines=a=>a.map(x=>x.filter(Boolean).join(' | ')).join('\n');
+  const f=(n,l,r)=>`<label>${l}<input type="text" name="${n}" value="${esc(e[n]||'')}"${r?' required':''}></label>`,t=(n,l,v,h)=>`<label class="full">${l}<textarea name="${n}" rows="${h}">${esc(v||'')}</textarea></label>`;
+  return`<form class="panel" data-f="cum" style="margin:14px 0"><h2 style="margin-top:0">${CF.edit?'Sửa':'Thêm'} ${U()}</h2><p class="mut small">Chỉ cần nhập ${U()} và nghĩa, các ô khác có thể để trống.</p><div class="form">${f('cum',view==='mail'?'Mẫu, ví dụ: I am writing to + V':'Cụm, ví dụ: Feel like + V-ing',1)}${f('vi','Nghĩa tiếng Việt',1)}
+  <label class="full">Nhóm<br><select name="g">${CG[tabOf()].map(o=>`<option value="${o[0]}"${e.g===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label>
+  ${view==='mail'?`${f('cat','Tình huống, ví dụ: Nhắc thời hạn')}<label>Mức độ<br><select name="lv">${['N','T','F'].map(k=>`<option value="${k}"${e.lv===k?' selected':''}>${LV[k]}</option>`).join('')}</select></label>`:''}
+  ${t('when','Khi nào dùng',e.when,2)}${t('how','Cách ghép',e.how,2)}${t('err','Lỗi hay gặp, viết: câu sai → câu đúng (gõ -> cũng được)',e.err,2)}
+  ${t('exs','Ví dụ, mỗi dòng một câu: tiếng Anh | tiếng Việt',lines(e.exs),4)}${t('vn','Câu tiếng Việt để tự dịch',e.vn,2)}${t('en','Đáp án tiếng Anh, chỗ điền cụm thay thế gõ ___ hoặc ...',e.en,2)}${t('alts','Cụm thay thế, mỗi dòng một cụm: tiếng Anh | ghi chú',lines(e.alts),4)}</div>
+  <div class="row" style="margin-top:14px"><button class="pri">Lưu</button><button type="button" data-a="ccancel">Hủy</button></div></form>`}
+function cumSave(f){const v=n=>f.elements[n]?f.elements[n].value.trim():'',pairs=n=>v(n).split('\n').map(l=>{const k=l.indexOf('|');return k<0?[l.trim(),'']:[l.slice(0,k).trim(),l.slice(k+1).trim()]}).filter(p=>p[0]);
+  const o={id:CF.edit||'cum:'+Date.now(),g:v('g'),cum:v('cum'),vi:v('vi'),lv:v('lv'),cat:v('cat'),when:v('when'),how:v('how'),err:v('err').replace(/\s*[-=]>\s*/,' → '),exs:pairs('exs'),vn:v('vn'),en:v('en'),alts:pairs('alts')};
+  if(!o.cum||!o.vi)return;
+  if(o.alts.length&&!o.en.includes(SLOT))o.en=o.en.replace(/_{2,}|…|\.{3,}/,SLOT);
+  if(!o.en)o.vn=''; // khong co dap an thi khong co phan tu dich
+  const k=S.cum.mine.findIndex(x=>x.id===o.id);if(k<0)S.cum.mine.unshift(o);else S.cum.mine[k]=o;save();CF.form=false;CF.edit=null;CF.q='';CF.g='all';note=`Đã lưu "${o.cum}".`;render();window.scrollTo(0,0)}
+function cumOpenForm(id){hush();C=null;CF.form=true;CF.edit=id;note='';render();window.scrollTo(0,0);$('[name=cum]').focus()}
+function cumDel(id){const i=cumAll().find(x=>x.id===id);if(!i||!confirm(`Xóa ${U()} "${i.cum}"?`))return;S.cum.mine=S.cum.mine.filter(x=>x.id!==id);delete S.cum.cards[id];
+  if(CUM.some(c=>c.id===id))S.cum.hid.push(id);save();if(CF.edit===id){CF.edit=null;CF.form=false}note=`Đã xóa ${U()}.`;render()}
+VIEWS.cum=VIEWS.mail=()=>{if(C)return cumLearn();if(M)return mailWrite();const ml=view==='mail',d=cumDue().length,n=cumNewLeft(),h=cumHid().length,o=(v,t)=>`<option value="${v}"${v===CF.g?' selected':''}>${t}</option>`;
+  return`<div class="row sp"><h1>${ml?'Viết mail':'Học theo cụm'}</h1>${CF.form?'':`<button data-a="cadd">Thêm ${U()}</button>`}</div><p class="mut">${ml?'Học các mẫu mở đầu và kết thúc, rồi tự viết theo tình huống.':'Nhớ và nói nguyên cụm, không ghép từng từ.'}</p>
+  ${note?`<div class="fb r" role="status">${esc(note)}</div>`:''}
+  ${CF.form?cumForm():`<div class="panel row sp"><span>${d} ${U()} cần ôn, ${n} ${U()} mới hôm nay</span>${d+n?'<button class="pri" data-a="cstart">Bắt đầu học</button>':cumNew().length?'<button data-a="cmore">Học thêm mới</button>':''}</div>${ml?mailTop():''}`}
+  <div class="row" style="margin:18px 0 14px"><input type="search" data-c="cq" placeholder="Tìm ${U()} hoặc nghĩa" aria-label="Tìm ${U()}" value="${esc(CF.q)}" style="flex:1;min-width:200px"><select data-c="cg" aria-label="Nhóm">${o('all','Tất cả')}${CG[tabOf()].map(x=>o(...x)).join('')}${o('raw','Chưa duyệt')}</select></div><div id="crows">${cumRows()}</div>
+  ${h?`<p style="margin-top:14px"><button data-a="cunhide">Lấy lại ${h} ${U()} có sẵn đã xóa</button></p>`:''}`};
+const cumHid=()=>CUM.filter(c=>S.cum.hid.includes(c.id)&&inTab(c,tabOf()));
+const CUMACT={cstart:()=>cumStart(shuffle(cumDue()).concat(cumNew().slice(0,cumNewLeft()))),cmore:()=>cumStart(cumNew().slice(0,CNEW)),cone(b){const i=cumAll().find(x=>x.id===b.dataset.v);if(i)cumStart([i])},
+  cflip:cumFlip,crate:b=>cumRate(+b.dataset.v),cguide(){C.guide=true;render()},
+  calt(b){const i=C.q[0],k=+b.dataset.v;if(!i.en.includes(SLOT)){speak(i.alts[k][0]);return}C.alt=k;render();const n=document.querySelectorAll('[data-a=calt]')[k];if(n)n.focus({preventScroll:true});speak(cumSay(i,k))},
+  cok(b){if(!S.cum.ok.includes(b.dataset.v))S.cum.ok.push(b.dataset.v);save();render()},cadd:()=>cumOpenForm(null),cedit:b=>cumOpenForm(b.dataset.v),ccancel(){CF.form=false;CF.edit=null;render()},
+  cdel:b=>cumDel(b.dataset.v),cunhide(){const x=cumHid().map(c=>c.id);S.cum.hid=S.cum.hid.filter(k=>!x.includes(k));save();note=`Đã lấy lại các ${U()} có sẵn.`;render()}};
+
+/* ---------- Viet mail: cau truc va luyen viet (mau cau dung chung phan Hoc theo cum) ---------- */
+const SITS=[];
+(function(){let c=null;for(const raw of document.getElementById('maildata').textContent.split(/\r?\n/)){const l=raw.trim();if(!l)continue;const x=l.slice(2);
+  if(l[0]==='*'){const p=x.split('|');c={id:p[0],name:p[1]};SITS.push(c)}else c[l[0]]=x}})();
+let M=null; // bai dang viet: {s, a: cau mo dau, b: cau ket, open}
+const mailText=(s,a,b)=>[s.C,a,s[2],b,s.X+'\nMinh'].filter(Boolean).join('\n\n');
+function mailTop(){const p=(t,en,h)=>`<p><span class="n">${t}</span><span lang="en">${en}</span><br><span class="mut small">${h}</span></p>`;
+  return`<details style="margin-top:18px"${cumAll().some(i=>S.cum.cards[i.id])?'':' open'}><summary>Cấu trúc một mail rõ ràng</summary><div class="ml">
+  ${p('1. Tiêu đề','Drawing approval: sofa frame A12','Việc gì, của mã nào. Đọc tiêu đề là hiểu, tránh viết chung chung như Hello hay Question.')}
+  ${p('2. Lời chào','Hi Anna,','Người đã quen dùng Hi, trang trọng dùng Dear Ms. Smith. Sau đó là dấu phẩy.')}
+  ${p('3. Mở đầu',"I'm writing to ask about the drawing for sofa frame A12.",'Nói ngay lý do viết trong một hoặc hai câu.')}
+  ${p('4. Nội dung','The seat height is missing on page 2.','Mỗi đoạn một ý, câu ngắn. Nhiều câu hỏi thì đánh số.')}
+  ${p('5. Câu kết','Could you please confirm it by Friday?','Người đọc cần làm gì, khi nào xong.')}
+  ${p('6. Lời chào cuối','Best regards,<br>Minh','Xuống dòng rồi ghi tên, có thể thêm chức vụ và công ty.')}</div></details>
+  <h2>Luyện viết theo tình huống</h2><table>${SITS.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="mut small">${S.cum.sit.includes(s.id)?'Đã luyện':'Chưa luyện'}</span></td><td><button data-a="mopen" data-v="${s.id}">Viết</button></td></tr>`).join('')}</table>
+  <h2>Mẫu mở đầu và kết thúc</h2>`}
+function mailWrite(){const s=M.s,en=t=>`<p lang="en">${esc(t)}</p>`,box=(k,t,h,v,m)=>!M.open?`<p><label><span class="n">${t}: ${esc(h)}</span><textarea data-m="${k}" rows="2" lang="en" spellcheck="true">${esc(v)}</textarea></label></p>`
+   :`<div class="me"><p><span class="n">${t}, bạn viết</span><span lang="en">${v.trim()?esc(v):'(để trống)'}</span></p><p><span class="n">${t}, câu mẫu</span><b lang="en">${esc(m)}</b></p></div>`;
+  const k=SITS.indexOf(s),nx=SITS[(k+1)%SITS.length],full=mailText(s,s[1],s[3]);
+  return`<div class="row sp"><h1>${esc(s.name)}</h1><button data-a="go" data-v="mail">Về trang Viết mail</button></div><p>${esc(s.S)}</p>
+  <div class="ml"><p><span class="n">Tiêu đề</span><span lang="en">${esc(s.T)}</span></p>${en(s.C)}${box('a','Câu mở đầu',s.M,M.a,s[1])}<p lang="en" style="margin-top:14px">${esc(s[2])}</p>${box('b','Câu kết',s.K,M.b,s[3])}<p lang="en" style="margin-top:14px">${esc(s.X)}<br>Minh</p></div>
+  ${M.open?`<div class="fb r"><b>Lưu ý:</b> ${esc(s.L)}</div><p class="mut small">Câu của bạn khác câu mẫu vẫn có thể đúng. Hãy so xem đã nói đủ ý chưa. Mail mẫu do Claude soạn.</p>
+  <div class="row"><button class="pri" data-a="mopen" data-v="${nx.id}">Tình huống tiếp</button><button data-a="mback">Viết lại</button><button data-a="say" data-t="${esc(full)}">Nghe mail mẫu</button><button data-a="copy" data-t="${esc(full)}">Chép mail mẫu</button>${M.a.trim()&&M.b.trim()?`<button data-a="copy" data-t="${esc(mailText(s,M.a.trim(),M.b.trim()))}">Chép mail của tôi</button>`:''}</div>`
+   :'<div class="row"><button class="pri" data-a="mshow">Xem mail mẫu</button><span class="mut small">Bài viết không được lưu khi rời trang này.</span></div>'}`}
+async function copyText(b){const t=b.dataset.t,old=b.textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    const x=Object.assign(document.createElement('textarea'),{value:t});x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch(e){}x.remove();b.focus({preventScroll:true})}
+  if(/^(Đã chép|Không chép)/.test(old))return;b.textContent=ok?'Đã chép':'Không chép được';setTimeout(()=>{b.textContent=old},1500)}
+const MAILACT={copy:copyText,mopen(b){hush();M={s:SITS.find(s=>s.id===b.dataset.v),a:'',b:'',open:false};render();window.scrollTo(0,0)},mback(){hush();M.open=false;render()},
+  mshow(){M.open=true;if(!S.cum.sit.includes(M.s.id)){S.cum.sit.push(M.s.id);save()}render()}};
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.m;if(k&&M)M[k]=e.target.value});
+
 /* ---------- Danh sach tu ---------- */
 function status(i){const c=S.cards[i.id];return!c?'Chưa học':c.b>=KNOWN?'Đã thuộc':'Đang học'}
 function wordTable(a){return`<table>${a.map(i=>`<tr><td><b lang="en">${esc(i.en)}</b> <span class="mut">${esc(i.ipa)}</span><br>${esc(i.vi)}${i.ex?`<br><span class="mut small" lang="en">${esc(i.ex)}</span>`:''}</td><td><span class="mut small">${status(i)}</span> <button data-a="say" data-t="${esc(i.en)}" aria-label="Nghe ${esc(i.en)}">Nghe</button>${i.t==='mine'&&view==='words'?` <button data-a="edit" data-v="${esc(i.id)}">Sửa</button> <button data-a="del" data-v="${esc(i.id)}">Xóa</button>`:''}</td></tr>`).join('')}</table>`}
@@ -712,15 +1515,18 @@ VIEWS.set=()=>{const v=voice();return`<h1>Cài đặt</h1>${note?`<div class="fb
   <h2>Thẻ từ</h2><p><label>Số từ mới mỗi ngày: <input type="number" min="1" max="50" data-c="npd" value="${S.set.newPerDay}" style="width:90px"></label></p>
   <p><label>Mặt trước của thẻ: <select data-c="front"><option value="en">Tiếng Anh (dễ hơn)</option><option value="vi"${S.set.front==='vi'?' selected':''}>Tiếng Việt (luyện nói)</option></select></label></p>
   <h2>Sao lưu</h2><p>Tiến độ nằm trong trình duyệt này. Xóa dữ liệu duyệt web hoặc đổi trình duyệt sẽ mất, nên hãy sao lưu mỗi tuần.</p>
-  <div class="row"><button data-a="export">Lưu tiến độ ra file</button><button data-a="import">Khôi phục từ file</button><input type="file" id="imp" accept=".json" data-c="imp" hidden></div>`};
+  <div class="row"><button data-a="export">Lưu tiến độ ra file</button><button data-a="import">Khôi phục từ file</button><input type="file" id="imp" data-c="imp" class="vh" tabindex="-1" aria-hidden="true"></div>`};
 function exportFile(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.href=u;a.download='hoc_tieng_anh_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);note='Đã tạo file sao lưu trong thư mục tải xuống.';render()}
-const sumUp=o=>`${o.vids.length} video Shadowing (${o.vids.reduce((a,v)=>a+v.segs.length,0)} câu), ${Object.keys(o.cards).length} từ đã học, ${o.mine.length} từ tự thêm`;
-async function importFile(f){if(!f)return;let n=null;try{n=clean(JSON.parse(await f.text()))}catch(e){}
-  if(!n){alert('File này không phải bản sao lưu của app.');render();return}
-  if(confirm(`File có: ${sumUp(n)}.\n\nHiện tại đang có: ${sumUp(S)}.\n\nThay toàn bộ tiến độ hiện tại bằng dữ liệu trong file?`)){S=n;save();note=saveErr?'Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng tab.':`Đã khôi phục: ${sumUp(n)}.${n.vids.length?LOCAL?' Mở tab Shadowing để luyện tiếp.':' Video chỉ xem được khi mở app bằng link web hoặc Mo_App.bat.':''}`}render();window.scrollTo(0,0)}
-
+const sumUp=o=>`${o.vids.length} video Shadowing (${o.vids.reduce((a,v)=>a+v.segs.length,0)} câu), ${Object.keys(o.cards).length} từ đã học, ${o.mine.length} từ tự thêm, ${Object.keys(o.cum.cards).length} cụm và mẫu mail đã học, ${o.cum.mine.length} cụm và mẫu tự thêm hoặc sửa`;
+/* Khoi phuc: doc file roi hoi ngay trong trang, vi trinh duyet trong Zalo/Facebook co the chan hop confirm() */
+let IMP=null;
+async function importFile(f){if(!f)return;let n=null,t='';try{t=(await f.text()).replace(/^\ufeff/,'');n=clean(JSON.parse(t))}catch(e){}
+  IMP=n?{n}:{err:`Không đọc được file "${f.name}" (${Math.round(f.size/1024)} KB). ${t?'Đây không phải file sao lưu của app, hoặc file bị thiếu.':'File trống hoặc chưa tải hẳn về máy.'} Hãy chọn file có tên bắt đầu bằng hoc_tieng_anh_`};render();window.scrollTo(0,0)}
+function impBox(){return IMP.err?`<div class="fb w" role="alert">${esc(IMP.err)}<br><button data-a="impno" style="margin-top:10px">Đóng</button></div>`
+  :`<div class="panel" role="alertdialog" aria-label="Xác nhận khôi phục" style="margin-bottom:20px;border-color:var(--acc)"><p><b>Khôi phục từ file này?</b></p><p>Trong file: ${sumUp(IMP.n)}.</p><p>Đang có ở đây: ${sumUp(S)}. Phần này sẽ bị thay.</p><div class="row"><button class="pri" data-a="impok">Khôi phục</button><button data-a="impno">Hủy</button></div></div>`}
+function importOk(){const n=IMP.n;IMP=null;S=n;save();if(!saveErr&&n.vids.length&&LOCAL)view='shadow';note=saveErr?'Trình duyệt không cho lưu, tiến độ sẽ mất khi đóng tab.':`Đã khôi phục: ${sumUp(n)}.${n.vids.length&&!LOCAL?' Video chỉ xem được khi mở app bằng link web hoặc Mo_App.bat.':''}`;render();window.scrollTo(0,0)}
 /* ---------- Su kien ---------- */
-const ACT={go:b=>go(b.dataset.v),say:b=>speak(b.dataset.t),flip(){if(F&&F.q[0]&&!F.open){F.open=true;render();if(S.set.front==='vi')autoSay()}},rate:b=>rate(+b.dataset.v),more(){startFlash(true);render()},
+const ACT={...CUMACT,...MAILACT,go:b=>go(b.dataset.v),say:b=>speak(b.dataset.t),flip(){if(F&&F.q[0]&&!F.open){F.open=true;render();if(S.set.front==='vi')autoSay()}},rate:b=>rate(+b.dataset.v),more(){startFlash(true);render()},
   lstart:b=>startListen(b.dataset.v),lsay:()=>speak(sayL()),lslow:()=>speak(sayL(),.65),pick(b){const k=+b.dataset.v;answer({k,ok:L.opts[k].id===L.q[L.i].id})},
   lnext(){L.i++;prepL();render();const t=$('#ty');if(t)t.focus()},
   dstart:b=>startTalk(b.dataset.v,b.dataset.r),dnext(){D.i++;D.show=false;note='';hush();step()},dshow(){D.show=true;render()},
@@ -734,23 +1540,25 @@ const ACT={go:b=>go(b.dataset.v),say:b=>speak(b.dataset.t),flip(){if(F&&F.q[0]&&
   vjoin:()=>joinSeg(V.i),vjoinp:()=>joinSeg(V.i-1),vsplit:splitSeg,vdone(){V.edit=false;note='';drawShadow()},
   vundo(){const h=V.hist.pop();if(h)applySegs(h[0],h[1],0)},
   vresplit(){if(confirm('App sẽ tự ngắt lại toàn bộ câu theo dấu chấm. Chữ và thời gian bạn đã sửa vẫn được giữ, nhưng những chỗ bạn tự gộp hoặc tách có thể thay đổi và nghĩa tiếng Việt sẽ được dịch lại. Tiếp tục?'))resplit()},
-  export:exportFile,import:()=>$('#imp').click()};
+  export:exportFile,import:()=>$('#imp').click(),impok:importOk,impno(){IMP=null;render()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)ACT[b.dataset.a](b)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(f.dataset.f==='type'){const i=L.q[L.i],a=words(i.ex||i.en),txt=$('#ty').value.trim(),b=words(txt),d=diff(a,b);answer({ok:a.join(' ')===b.join(' '),d,txt})}
   if(f.dataset.f==='vid')addVid(f);
+  if(f.dataset.f==='cum')cumSave(f);
   if(f.dataset.f==='word'){const o={};for(const k of['en','vi','ipa','ex','exv'])o[k]=f.elements[k].value.trim();if(!o.en||!o.vi)return;
     const m=S.mine.find(x=>x.id===W.edit);if(m)Object.assign(m,o);else S.mine.push({id:'mine:'+Date.now(),t:'mine',...o});save();W.form=false;W.edit=null;W.t='mine';W.q='';note=`Đã lưu "${o.en}".`;render()}});
 document.addEventListener('change',e=>{const t=e.target,s=S.set;switch(t.dataset.c){
   case'topic':s.topic=t.value;break;case'voice':s.voice=t.value;break;case'rate':s.rate=+t.value;break;case'front':s.front=t.value;break;
   case'npd':s.newPerDay=Math.min(50,Math.max(1,Math.round(+t.value)||10));break;
-  case'hide':D.hide=t.checked;D.show=false;render();return;case'wt':W.t=t.value;$('#rows').innerHTML=wordRows();return;
+  case'hide':D.hide=t.checked;D.show=false;render();return;case'wt':W.t=t.value;$('#rows').innerHTML=wordRows();return;case'cg':CF.g=t.value;$('#crows').innerHTML=cumRows();return;
   case'vmode':V.mode=t.value;t.blur();return;case'vrate':V.rate=+t.value;if(V.ready)V.p.setPlaybackRate(V.rate);t.blur();return;
   case'vhide':V.hide=t.checked;t.blur();drawShadow();return;case'vvi':S.set.vi=t.checked;t.blur();trMsg('');save();drawShadow();return;case'vboth':V.both=t.checked;t.blur();return;
   case'imp':importFile(t.files[0]);return;default:return}save();render()});
 document.addEventListener('input',e=>{if(e.target.id==='vtxt'&&V){const x=e.target.value.replace(/\s+/g,' ').trim();if(x){const s=V.v.segs[V.i];s[2]=x;if(s[3]&&!s[4]){s.length=3;showVi(V.i)}trSoon(900);save();const m=$('#now .mean');if(m&&!V.hide)m.textContent=x}}
   if(e.target.id==='vvi'&&V){const s=V.v.segs[V.i],x=e.target.value.trim();if(x){s[3]=x;s[4]=1}else s.length=3;showVi(V.i);save()}
-  if(e.target.dataset.c==='q'){W.q=e.target.value;$('#rows').innerHTML=wordRows()}});
+  if(e.target.dataset.c==='q'){W.q=e.target.value;$('#rows').innerHTML=wordRows()}
+  if(e.target.dataset.c==='cq'){CF.q=e.target.value;$('#crows').innerHTML=cumRows()}});
 document.addEventListener('keydown',e=>{
   if(e.target.id==='vtxt'&&V&&!e.isComposing){const t=e.target,one=t.selectionStart===t.selectionEnd; // go nhu soan van ban: Enter tach, Backspace dau cau / Delete cuoi cau thi gop
     if(e.key==='Enter'){e.preventDefault();if(!e.repeat)splitSeg()}else if(e.key==='Escape')ACT.vdone();
@@ -760,6 +1568,7 @@ document.addEventListener('keydown',e=>{
   if(view==='shadow'&&V){const k={ArrowLeft:'vprev',ArrowRight:'vnext',ArrowUp:'vplay',ArrowDown:'vrec',KeyM:'vmine'}[e.code];
     if(k){e.preventDefault();ACT[k]()}else if(e.code==='Space'){e.preventDefault();if(rec||!V.ready)return;if(V.on){pauseV();drawShadow()}else{const t=V.p.getCurrentTime(),s=V.v.segs[V.i];if(t>s[0]&&t<s[1]-.2){V.on=V.armed=true;V.p.playVideo();drawShadow()}else playSeg()}}}
   else if(view==='flash'&&F&&F.q[0]){if(e.code==='Space'&&!F.open){e.preventDefault();ACT.flip()}else if(F.open&&/^[123]$/.test(e.key))rate(+e.key-1);else if(e.key.toLowerCase()==='r'&&(F.open||S.set.front==='en'))speak(F.q[0].en)}
+  else if((view==='cum'||view==='mail')&&C&&C.q[0]){if(e.code==='Space'&&!C.open&&C.q[0].vn&&!['say','copy'].includes(e.target.dataset.a)){e.preventDefault();cumFlip()}else if(/^[12]$/.test(e.key))cumRate(+e.key-1)}
   else if(view==='listen'&&L&&L.mode==='pick'&&L.q[L.i]&&!L.ans&&/^[1-4]$/.test(e.key)&&L.opts[+e.key-1])ACT.pick({dataset:{v:+e.key-1}})});
 render();
 </script>
